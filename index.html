@@ -1,449 +1,399 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
     <head>
         <title>Инна Тарада</title>
         <meta charset="UTF-8">
         <link rel="stylesheet" href="./css/reset.css">
         <link rel="stylesheet" href="./css/base.css">
-        <link rel="stylesheet" href="./css/add.css">
-        <link rel="stylesheet" href="./css/carausel.css">
+        <link rel="stylesheet" href="./css/biography.css">
+        <link rel="stylesheet" href="./css/certificates.css">
         <link rel="stylesheet" href="./css/theatre.css">
-        <link rel="stylesheet" href="./css/xp-popup.css">
-  <link rel="manifest" href="/manifest.json">
-        <link rel="icon" type="image/png" href="./images/icon-192.png">
+
+        <link rel="manifest" href="/manifest.json">
+        <link rel="icon" type="image/png" data-href="/images/icon-192.png">
+        <script type="module" src="./scripts/main.js"></script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
-    <body>
-        
-        <canvas id="bg"></canvas>
-        <script type="module" src="./scripts/main_s_v2.js"></script>
+    <body id="menu">
 
-        <main id="bio">
-            <header class="section-header">
-                <p class="header_text">Биография</p>
-                <button class="back-to-menu" type="button" data-return-to-menu aria-label="Вернуться в главное меню">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5" /></svg>
-                    <span>В меню</span>
-                </button>
-            </header>
-
-            <section id="bioSection">
-                <div class="bio-row bio-row--lead">
-                    <img id="Portrait" src="./images/pageimages/bio/Portrait.jpg" alt="Портрет Инны Тарады">
-                    <div class="bio-copy">
-                        <p><strong>Инна Борисовна Тарада</strong> — известная российская актриса театра и кино, родилась 1 сентября 1973 года в городе Бийске. Её творческий путь — это история огромной любви к искусству и людям. История, которая привела её из далекого алтайского города на подмостки Тульского академического театра драмы, ставшего для неё второй родиной.</p>
-                        <p>Мечта о сцене привела Инну Борисовну в Ярославский государственный театральный институт, который она успешно окончила. А в 1995 году началась её яркая глава в Туле. Именно здесь, в Тульском академическом театре драмы, раскрылся её многогранный талант. Театральный дебют актрисы состоялся в спектакле «Волки и овцы» А.Н. Островского, где она блестяще исполнила роль Глафиры Алексеевны.</p>
-                        <p>За тридцать лет служения сцене Инна Тарада воплотила десятки разнообразных образов — от комедийных до драматических. Её репертуар поражает своей широтой:</p>
-                    </div>
-                </div>
-
-                <div class="bio-row bio-row--repertoire">
-                    <img id="Th1" src="./images/pageimages/bio/Th1.jpg" alt="Инна Тарада на театральной сцене">
-                    <ul>
-                        <li>«ВАЛЬКИРИЯ - "КВАРТЕТ" Рональд Харвуд (2025)»</li>
-                        <li>«ЭММА ВИКТОРОВНА - "НОМЕР С ФРУКТАМИ" Александр Коровкин (2023)»</li>
-                        <li>«МАНЯ - "СОКРОВЕННАЯ ЛЮБОВЬ" Андрей Платонов (2022)»</li>
-                        <li>«МЭРИ СМИТ - "ПАПА В ПАУТИНЕ" Рэй Куни (2022)»</li>
-                        <li>«НАСТАСЬЯ ПЕТРОВНА ЗЯБЛОВА - "ДЯДЮШКИН СОН" Ф.М. Достоевский (2021)»</li>
-                        <li>«БЕЛИНА - "МНИМЫЙ БОЛЬНОЙ" Жан-Батист Мольер (2020)»</li>
-                        <li>«ВЛАДЫКИНА - "104 СТРАНИЦЫ ПРО ЛЮБОВЬ" Эдвард Радзинский (2020)»</li>
-                        <li>«ПЕПИТА - "АВАНТЮРИСТ (БЛЭЗ)" Клод Манье (2019)»</li>
-                        <li>«МАРИНА - "ЗЕМЛЯ ЭЛЬЗЫ" Ярослава Пулинович (2018)»</li>
-                        <li class="bio-list-more">...и многие другие.</li>
-                    </ul>
-                </div>
-
-                <div class="bio-row">
-                    <img id="veterPeremen" src="./images/pageimages/bio/veterPeremen.jpg" alt="Инна Тарада в спектакле «Ветер перемен»">
-                    <div class="bio-copy">
-                        <p>Особое место в творчестве актрисы занимают поэтические моноспектакли, посвящённые жизни и творчеству легендарных личностей: <strong>Высоцкого и Влади, Ахматовой и Гумилева, Цветаевой и Эфрона, Маяковского и Брик</strong>. В этих работах она выступает не только как исполнитель, но и как автор, глубоко исследуя и чувствуя судьбы великих людей.</p>
-                        <p>За свои заслуги в 2022 году актриса была награждена Почётной грамотой Министерства культуры Тульской области. Сегодня Инна Борисовна стоит на службе в театре, радуя зрителей новыми ролями, также активно занимается общественной деятельностью: проводит творческие встречи, работает с молодёжью и студентами. В Туле живёт её семья — дочь Юлианна (студент исторического факультета МГУ имени Ломоносова) и мама, для которых актриса является надёжной опорой и вдохновителем.</p>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <main id="filmography">
-            <header class="section-header">
-                <p class="header_text">Фильмография</p>
-                <button class="back-to-menu" type="button" data-return-to-menu aria-label="Вернуться в главное меню">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5" /></svg>
-                    <span>В меню</span>
-                </button>
-            </header>
-            <section class="filmography-copy">
-                <h2>Роли в кино</h2>
-                <ul class="film-list">
-                    <li><strong>2023</strong> — Лихорадка — сестра Иванова</li>
-                    <li><strong>2020</strong> — Мир! Дружба! Жвачка! — женщина-покупательница <em>(в титрах — Инна Точилина)</em></li>
-                    <li><strong>2018</strong> — Челночницы. Продолжение — прокурор</li>
-                    <li><strong>2016</strong> — Фальшивая нота — эпизод</li>
-                    <li><strong>2016</strong> — От осины не родятся апельсины — эпизод</li>
-                    <li><strong>2016</strong> — Адвокат-9 (сериал) — По местам стоять | 10-я серия — Тамара Евгеньевна Антонова (мама Вики)</li>
-                    <li><strong>2014–2015</strong> — Степные волки — жена Пахарева</li>
-                    <li><strong>2014</strong> — Красивая жизнь — эпизод</li>
-                    <li><strong>2014</strong> — Год в Тоскане — эпизод</li>
-                    <li><strong>2014</strong> — Воскресение (фильм‑спектакль) — Mariette</li>
-                    <li><strong>2014</strong> — Архипелаг — Надька</li>
-                    <li><strong>2013</strong> — Москва. Три вокзала (сериал) — Опасные игры | 154-я серия — эпизод <em>(в титрах — Инна Точилина)</em></li>
-                    <li><strong>2009</strong> — Райские яблочки. Жизнь продолжается — эпизод</li>
-                    <li><strong>2009</strong> — Безмолвный свидетель-3 (сериал) — Тихушник | 93-я серия — Варвара</li>
-                    <li><strong>2008</strong> — Райские яблочки — эпизод</li>
-                    <li><strong>2008</strong> — Преступление будет раскрыто (сериал) — Капкан для бабочек | 12-я серия — эпизод <em>(в титрах — Инна Точилина)</em></li>
-                </ul>
-                <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8;">Подробнее на <a href="https://www.kino-teatr.ru/kino/acter/w/ros/258311/works/" target="_blank" rel="noopener noreferrer" style="color: #4facfe; text-decoration: none;">Кино-Театр.РУ</a></p>
-            </section>
-            <section id="filmographyPhotos">
-                <img src="./images/pageimages/filmography/Lichoradka2023.jpg" alt="Lichoradka2023_1.jpg">
-                <img src="./images/pageimages/filmography/Lichoradka2023_2.jpg" alt="Lichoradka2023_2.jpg">
-                <img src="./images/pageimages/filmography/StepniyeVolki.jpg" alt="StepniyeVolki">
-            </section>
-        </main>
-
-        <main id="certificates">
-            <header class="section-header">
-                <p class="header_text">Грамоты</p>
-                <button class="back-to-menu" type="button" data-return-to-menu aria-label="Вернуться в главное меню">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5" /></svg>
-                    <span>В меню</span>
-                </button>
-            </header>
-            <section class="gallerySection">
-                <div class="section-intro">
-                    <h2>Документы, которые остаются за кулисами</h2>
-                </div>
-
-                <!-- Карточки остаются обычными кнопками: ими удобно пользоваться мышью, клавиатурой и экранным диктором. -->
-                <div class="certificate-wall" data-certificate-gallery aria-label="Галерея сертификатов">
-                    <button class="certificate-card certificate-card--feature" type="button" data-certificate aria-label="Открыть сертификат 01">
-                        <img src="./images/certificates/3x5Pz_dSC3-cOjGF1sOk4WeUOA2_7gSbBOgHqYXE-V0-BKoUdDM9uKGB0OjTajFadmfcSJasB-Umck8uqe_QNSeq.jpg" alt="Сертификат 01" loading="eager">
-                        <span class="certificate-card__label">01 / архив</span>
-                    </button>
-                    <button class="certificate-card certificate-card--feature" type="button" data-certificate aria-label="Открыть сертификат 02">
-                        <img src="./images/certificates/nwFYfgI_zEApyO3LCWqaCIjC-ZztGcHiEDtmIM5Ui9v-YNMK-MPU7zVmCw51l6xILmg8QRFjyJUcKNrngUqvZAm2.jpg" alt="Сертификат 02" loading="eager">
-                        <span class="certificate-card__label">02 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 03">
-                        <img src="./images/certificates/UJumEUPtnqMcn3sGJX_GdhFO8fXhSkvGbusWfWpDYtliP0upiTvwPMNIlp0CvhelPBx7JMu5AyBGfQ2TE_s0HeQn.jpg" alt="Сертификат 03" loading="lazy">
-                        <span class="certificate-card__label">03 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 04">
-                        <img src="./images/certificates/uKMI-1L42aL_7XRjkjDCEE7DjBuZydrHVbHCFLaZzuy4bNNhxx8xyhObi024lam31y_Y0zS9S495pmwHIVP-n062.jpg" alt="Сертификат 04" loading="lazy">
-                        <span class="certificate-card__label">04 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 05">
-                        <img src="./images/certificates/photo_1_2026-08-26_14-20-26.jpg" alt="Сертификат 05" loading="lazy">
-                        <span class="certificate-card__label">05 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 06">
-                        <img src="./images/certificates/photo_2_2026-08-26_14-20-26.jpg" alt="Сертификат 06" loading="lazy">
-                        <span class="certificate-card__label">06 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 07">
-                        <img src="./images/certificates/photo_3_2026-08-26_14-20-26.jpg" alt="Сертификат 07" loading="lazy">
-                        <span class="certificate-card__label">07 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 08">
-                        <img src="./images/certificates/photo_4_2026-08-26_14-20-26.jpg" alt="Сертификат 08" loading="lazy">
-                        <span class="certificate-card__label">08 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 09">
-                        <img src="./images/certificates/photo_5_2026-08-26_14-20-26.jpg" alt="Сертификат 09" loading="lazy">
-                        <span class="certificate-card__label">09 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 10">
-                        <img src="./images/certificates/photo_6_2026-08-26_14-20-26.jpg" alt="Сертификат 10" loading="lazy">
-                        <span class="certificate-card__label">10 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 11">
-                        <img src="./images/certificates/photo_7_2026-08-26_14-20-26.jpg" alt="Сертификат 11" loading="lazy">
-                        <span class="certificate-card__label">11 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 12">
-                        <img src="./images/certificates/photo_8_2026-08-26_14-20-26.jpg" alt="Сертификат 12" loading="lazy">
-                        <span class="certificate-card__label">12 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 13">
-                        <img src="./images/certificates/photo_9_2026-08-26_14-20-26.jpg" alt="Сертификат 13" loading="lazy">
-                        <span class="certificate-card__label">13 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 14">
-                        <img src="./images/certificates/photo_10_2026-08-26_14-20-26.jpg" alt="Сертификат 14" loading="lazy">
-                        <span class="certificate-card__label">14 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 15">
-                        <img src="./images/certificates/photo_11_2026-08-26_14-20-26.jpg" alt="Сертификат 15" loading="lazy">
-                        <span class="certificate-card__label">15 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 16">
-                        <img src="./images/certificates/photo_12_2026-08-26_14-20-26.jpg" alt="Сертификат 16" loading="lazy">
-                        <span class="certificate-card__label">16 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 17">
-                        <img src="./images/certificates/photo_13_2026-08-26_14-20-26.jpg" alt="Сертификат 17" loading="lazy">
-                        <span class="certificate-card__label">17 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 18">
-                        <img src="./images/certificates/photo_14_2026-08-26_14-20-26.jpg" alt="Сертификат 18" loading="lazy">
-                        <span class="certificate-card__label">18 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 19">
-                        <img src="./images/certificates/photo_15_2026-08-26_14-20-26.jpg" alt="Сертификат 19" loading="lazy">
-                        <span class="certificate-card__label">19 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 20">
-                        <img src="./images/certificates/photo_16_2026-08-26_14-20-26.jpg" alt="Сертификат 20" loading="lazy">
-                        <span class="certificate-card__label">20 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 21">
-                        <img src="./images/certificates/photo_17_2026-08-26_14-20-26.jpg" alt="Сертификат 21" loading="lazy">
-                        <span class="certificate-card__label">21 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 22">
-                        <img src="./images/certificates/photo_18_2026-08-26_14-20-26.jpg" alt="Сертификат 22" loading="lazy">
-                        <span class="certificate-card__label">22 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 23">
-                        <img src="./images/certificates/photo_19_2026-08-26_14-20-26.jpg" alt="Сертификат 23" loading="lazy">
-                        <span class="certificate-card__label">23 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 24">
-                        <img src="./images/certificates/photo_20_2026-08-26_14-20-26.jpg" alt="Сертификат 24" loading="lazy">
-                        <span class="certificate-card__label">24 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 25">
-                        <img src="./images/certificates/photo_21_2026-08-26_14-20-26.jpg" alt="Сертификат 25" loading="lazy">
-                        <span class="certificate-card__label">25 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 26">
-                        <img src="./images/certificates/photo_22_2026-08-26_14-20-26.jpg" alt="Сертификат 26" loading="lazy">
-                        <span class="certificate-card__label">26 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 27">
-                        <img src="./images/certificates/photo_23_2026-08-26_14-20-26.jpg" alt="Сертификат 27" loading="lazy">
-                        <span class="certificate-card__label">27 / архив</span>
-                    </button>
-                    <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 28">
-                        <img src="./images/certificates/photo_24_2026-08-26_14-20-26.jpg" alt="Сертификат 28" loading="lazy">
-                        <span class="certificate-card__label">28 / архив</span>
-                    </button>
-                    <button class="certificate-card certificate-card--wide" type="button" data-certificate aria-label="Открыть сертификат 29">
-                        <img src="./images/certificates/photo_25_2026-08-26_14-20-26.jpg" alt="Сертификат 29" loading="lazy">
-                        <span class="certificate-card__label">29 / архив</span>
-                    </button>
-                </div>
-            </section>
-        </main>
-
-        <main id="theatre">
-            <header class="section-header">
-                <p class="header_text">Сцена и жизнь</p>
-                <button class="back-to-menu" type="button" data-return-to-menu aria-label="Вернуться в главное меню">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5" /></svg>
-                    <span>В меню</span>
-                </button>
-            </header>
-
-            <section id="theatreSection" class="clearfix">
-                
-                <h2>Моноспектакли: Разговор по душам</h2>
-                <p style="margin-bottom: 1.5rem; line-height: 1.6;">Особая, пронзительная грань таланта Инны Тарады раскрывается в жанре моноспектакля. Это самый честный, обнаженный формат театрального искусства, где нет пышных декораций, за которыми можно укрыться. На сцене остаются лишь актриса, великая поэзия и затаивший дыхание зритель. Через строки гениальных авторов она ведет откровенный разговор о любви, трагических изломах судьбы и быстротечности времени.</p>
-                
-                <ul style="list-style-type: none; padding-left: 0; margin-bottom: 2rem; line-height: 1.8;">
-                    <li style="margin-bottom: 2.5rem; padding-left: 1rem; border-left: 3px solid #4facfe;">
-                        <strong style="color: #4facfe; font-size: 1.15rem; font-family: 'Courier New', Courier, monospace;">«Я тебя отвоюю у всех земель, у всех небес…»</strong><br>
-                        <span style="opacity: 0.9;">Посвящение пронзительному творчеству и трагической судьбе Марины Цветаевой.</span>
-                        <img src="./images/pageimages/theatre/poster_tsvetaeva.jpg" alt="Афиша моноспектакля по Цветаевой" class="mono-poster">
-                    </li>
-                    <li style="margin-bottom: 2.5rem; padding-left: 1rem; border-left: 3px solid #4facfe;">
-                        <strong style="color: #4facfe; font-size: 1.15rem; font-family: 'Courier New', Courier, monospace;">«Любовь — это сердце всего!»</strong><br>
-                        <span style="opacity: 0.9;">Страстное погружение в мятежную лирику Владимира Маяковского.</span>
-                        <img src="./images/pageimages/theatre/poster_mayakovsky.jpg" alt="Афиша моноспектакля по Маяковскому" class="mono-poster">
-                    </li>
-                    <li style="margin-bottom: 2.5rem; padding-left: 1rem; border-left: 3px solid #4facfe;">
-                        <strong style="color: #4facfe; font-size: 1.15rem; font-family: 'Courier New', Courier, monospace;">«Я люблю — и, значит, я живу!»</strong><br>
-                        <span style="opacity: 0.9;">Глубокая исповедь на основе книги Марины Влади «Владимир, или Прерванный полет», повествующая о жизни Владимира Высоцкого.</span>
-                        <img src="./images/pageimages/theatre/poster_vysotsky.jpg" alt="Афиша моноспектакля о Высоцком" class="mono-poster">
-                    </li>
-                    <li style="margin-bottom: 2.5rem; padding-left: 1rem; border-left: 3px solid #4facfe;">
-                        <strong style="color: #4facfe; font-size: 1.15rem; font-family: 'Courier New', Courier, monospace;">«Свеча горела»</strong><br>
-                        <span style="opacity: 0.9;">Трогательный поэтический моноспектакль, вошедший в авторскую рубрику «Калейдоскоп судеб».</span>
-                        <img src="./images/pageimages/theatre/poster_svecha_gorela.jpg" alt="Афиша спектакля Свеча горела" class="mono-poster">
-                    </li>
-                    <li style="margin-bottom: 1.5rem; padding-left: 1rem; border-left: 3px solid #4facfe;">
-                        <strong style="color: #4facfe; font-size: 1.15rem; font-family: 'Courier New', Courier, monospace;">«Ветер перемен»</strong><br>
-                        <span style="opacity: 0.9;">Историко-поэтическое путешествие из рубрики «Калейдоскоп судеб».</span>
-                        <img src="./images/pageimages/theatre/poster_veter_peremen.jpg" alt="Афиша спектакля Ветер перемен" class="mono-poster">
-                    </li>
-                </ul>
-
-                <div style="clear: both; border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 3rem; margin-top: 1rem;"></div>
-
-                <img src="./images/pageimages/theatre/InnaWithInna.jpg" alt="" class="theatre-float-right">
-
-                <h2>Служение Тульскому Академическому Театру Драмы</h2>
-                <p style="margin-bottom: 1.5rem; line-height: 1.6;">Сцена стала для Инны Тарады не просто профессией, а настоящим домом — пространством, где оживают самые сложные судьбы и искренние чувства. За годы преданного служения искусству она воплотила целую плеяду ярких образов: от лукавых комедийных героинь до глубоких, надломленных драматических персонажей. Каждое появление на подмостках — это прожитая жизнь, отданная зрителю без остатка.</p>
-
-                <h3 style="margin-top: 2rem;">Роли текущего репертуара:</h3>
-                <ul class="roles-list" style="list-style-type: disc; padding-left: 2rem; margin-bottom: 2rem; line-height: 1.6;">
-                    <li><strong>ФЛИПОТ</strong> — «ТАРТЮФ» Ж.-Б. Мольер (2025)</li>
-                    <li><strong>ДОРОТЕЯ</strong> — «СОБАКА НА СЕНЕ» Лопе де Вега (2024)</li>
-                    <li>«МЫ С ВАМИ ГДЕ-ТО ВСТРЕЧАЛИСЬ» (2021)</li>
-                    <li>«НА ВСЮ ОСТАВШУЮСЯ ЖИЗНЬ..» (2021)</li>
-                </ul>
-
-                <h3 style="margin-top: 2rem;">Избранные роли прошлых лет:</h3>
-                <ul class="roles-list" style="list-style-type: disc; padding-left: 2rem; line-height: 1.6; margin-bottom: 1rem; opacity: 0.9;">
-                    <li><strong>ВАЛЬКИРИЯ</strong> — «КВАРТЕТ» Р. Харвуд (2025)</li>
-                    <li><strong>ЭММА ВИКТОРОВНА</strong> — «НОМЕР С ФРУКТАМИ» А. Коровкин (2023)</li>
-                    <li><strong>МАНЯ</strong> — «СОКРОВЕННАЯ ЛЮБОВЬ» А. Платонов (2022)</li>
-                    <li><strong>МЭРИ СМИТ</strong> — «ПАПА В ПАУТИНЕ» Р. Куни (2022)</li>
-                    <li><strong>НАСТАСЬЯ ПЕТРОВНА ЗЯБЛОВА</strong> — «ДЯДЮШКИН СОН» Ф.М. Достоевский (2021)</li>
-                    <li><strong>БЕЛИНА</strong> — «МНИМЫЙ БОЛЬНОЙ» Ж.-Б. Мольер (2020)</li>
-                    <li><strong>ВЛАДЫКИНА</strong> — «104 СТРАНИЦЫ ПРО ЛЮБОВЬ» Э. Радзинский (2020)</li>
-                    <li><strong>ПЕПИТА</strong> — «АВАНТЮРИСТ (БЛЭЗ)» К. Манье (2019)</li>
-                    <li><strong>МАРИНА</strong> — «ЗЕМЛЯ ЭЛЬЗЫ» Я. Пулинович (2018)</li>
-                    <li><strong>ГЛАША и БАБА</strong> — «ГРЕХ» Л.Н. Толстой (2018)</li>
-                    <li><strong>МАДАМ КАССЭН</strong> — «ПОСЛЕДНЯЯ ЛЮБОВЬ ДОН ЖУАНА» Э.-Э. Шмитт (2018)</li>
-                    <li><strong>Сочинитель и исполнитель</strong> — «… Я ВЫШЕЛ НА ПОДМОСТКИ…» По песням и стихам В.С. Высоцкого (2018)</li>
-                    <li><strong>ХОР, певица</strong> — «ПРИЗРАКИ ЭЛЛАДЫ» С. Мамонтов, комп. В. Поленов (2017)</li>
-                    <li><strong>ЛАРИСА ШТЕПЕНКО</strong> — «БЕЛАЯ АКАЦИЯ» В. Масс, М. Червинский (2017)</li>
-                    <li><strong>ХЕЛЯ</strong> — «ЗА ДВУМЯ ЗАЙЦАМИ» М. Старицкий (2015)</li>
-                    <li><strong>ЭЛЕН ДЮБАР</strong> — «ВИННАЯ КОМЕДИЯ (СУПНИЦА)» Р. Ламуре (2015)</li>
-                    <li><strong>СТРАННЫЕ ЛЮДИ</strong> — «ОТЧЕГО ЛЮДИ НЕ ЛЕТАЮТ…» По мотивам драмы А.Н. Островского (2015)</li>
-                    <li><strong>АДДИ ОПРАКСИНА</strong> — «ПИКОВЫЙ ВАЛЕТ» Б. Акунин (2014)</li>
-                    <li><strong>ДЖУЛЬЕТТА</strong> — «КАРНАВАЛ В ВЕРОНЕ» Г. Горин (2014)</li>
-                    <li><strong>ИЛОНА</strong> — «ПАЛАТА БИЗНЕС-КЛАССА» А. Коровкин (2012)</li>
-                    <li><strong>MARIETTE</strong> — «ВОСКРЕСЕНИЕ» Л.Н. Толстой (2012)</li>
-                    <li><strong>МЭРИ</strong> — «БОИНГ-БОИНГ» М. Камолетти (2011)</li>
-                    <li><strong>АМЕЛИЯ</strong> — «ДЕРЕВЬЯ УМИРАЮТ СТОЯ» А. Касона (2011)</li>
-                    <li><strong>ДОНЬЯ ЛУИСА</strong> — «ДУЭНЬЯ» Р.Б. Шеридан (2010)</li>
-                    <li><strong>Артистка хора</strong> — «СОКОЛЫ И ВОРОНЫ» А.И. Сумбатов-Южин (2009)</li>
-                    <li><strong>МАРЛЕН</strong> — «УЖИН ДУРАКОВ» Ф. Вебер (2009)</li>
-                    <li><strong>ДЕВИЦА ИЗ ЗАВЕДЕНИЯ МИССУРИ МАРТИН</strong> — «ЛЕДИ НА ДЕНЬ» О. Данилов (2008)</li>
-                    <li><strong>Кинто</strong> — «ТИФЛИССКИЕ СВАДЬБЫ (ХАНУМА)» А. Цагарели (2006)</li>
-                    <li><strong>ВТОРАЯ ДЕВКА</strong> — «СТРАСТИ ПО НИКИТЕ (ВЛАСТЬ ТЬМЫ)» Л.Н. Толстой (2006)</li>
-                    <li><strong>ПЕРВАЯ ПОДРУГА</strong> — «СВИДАНИЕ В ПРЕДМЕСТЬЕ» А. Вампилов (2006)</li>
-                    <li><strong>ДОНЬЯ ЛУИСА</strong> — «ИЗМЕНА» Р.Б. Шеридан (2002)</li>
-                </ul>
-
-            </section>
-        </main>
-
-        <main id="tutoring">
-            <header class="section-header">
-                <p class="header_text">Репетиторство</p>
-                <button class="back-to-menu" type="button" data-return-to-menu aria-label="Вернуться в главное меню">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5" /></svg>
-                    <span>В меню</span>
-                </button>
-            </header>
-            <section id="tutoringSection" class="clearfix">
-                <img src="./images/pageimages/tutoring/InnaWithKid.jpg" alt="" class="theatre-float-right">
-
-                <h2>Инна Тарада: Педагог, который ведёт к мечте за руку</h2>
-                <p><strong>Актриса театра и кино, опытный педагог и наставник Инна Борисовна Тарада приглашает на индивидуальные занятия по подготовке к поступлению в театральные вузы страны.</strong></p>
-                
-                <h3 style="margin-top: 1.5rem;">Обо мне:</h3>
-                <p>За моими плечами — 30-летний стаж служения искусству на сцене Тульского академического театра драмы и более 20 лет педагогической практики. Я помогаю <strong>талантливым</strong> юношам и девушкам не просто подготовиться к экзаменам, а поверить в себя и обрести свой голос.</p>
-                
-                <h3 style="margin-top: 1.5rem;">Мой опыт:</h3>
-                <ul style="list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem;">
-                    <li>Руководитель театральной студии «Пигмалион» в ТулГУ (2008–2019).</li>
-                    <li>Преподаватель в Колледже им. А.С. Даргомыжского (2021–2023), где вела дисциплины: «Мастерство актёра», «Сценическая речь», «Сценическое движение».</li>
-                    <li>Многократный лауреат 1 и 2 степеней Всероссийского молодёжного фестиваля «С веком наравне» (г. Москва).</li>
-                </ul>
-
-                <h3 style="margin-top: 1.5rem;">Что я предлагаю:</h3>
-                <p>Моя задача — не просто «натаскать» абитуриента, а раскрыть его индивидуальность.</p>
-                <p><strong>Важный принцип моей работы — честность.</strong> Я всегда открыта к диалогу, но сразу предупреждаю: профессия актёра требует определённых природных данных и огромного труда. Если на первой встрече (или в процессе личного диалога) я понимаю, что у абитуриента есть серьёзные, неисправимые ограничения для сцены, я прямо говорю об этом. Я <strong>не берусь за работу с теми, кому сцена противопоказана</strong>, чтобы не тратить ваше время и деньги впустую и не давать ложных надежд.</p>
-
-                <h3 style="margin-top: 1.5rem;">Почему вам стоит выбрать занятия со мной?</h3>
-                <p>Я не просто педагог. На период поступления я становлюсь для своих учеников надёжным наставником, который ведёт их <strong>ЗА РУКУ</strong>. Стрессы и комплексы мы оставляем за дверью. Я на связи 24/7, чтобы поддержать, подбодрить и помочь принять верное решение. В результате — 99.9% моих учеников поступают туда, куда мечтали.</p>
-                
-                <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.05); border-radius: 12px; border-left: 4px solid #4facfe;">
-                    <p style="font-style: italic;">«Инна Борисовна приложила невероятное количество усилий, чтобы я смогла подготовить программу и показать её на достойном уровне! Теперь я студентка Ярославского государственного театрального института. Спасибо Вам большое!»</p>
-                </div>
-                
-                <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.05); border-radius: 12px; border-left: 4px solid #4facfe;">
-                    <p style="font-style: italic;">«Мы продуктивно занимались всего год, но этого хватило, чтобы исполнить мечту всей моей жизни. 26 августа 2025 года я ПОСТУПИЛА в "Институт театральных искусств им. Народного артиста СССР И.Д. Кобзона". Мою благодарность Вам просто нельзя передать словами!»</p>
-                </div>
-                
-                <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.05); border-radius: 12px; border-left: 4px solid #4facfe;">
-                    <p style="font-style: italic;">«С первого дня нашего знакомства и до последней минуты кропотливой работы Вы не переставали меня поддерживать. Именно Вы подобрали подходящую чтецкую программу, именно вы научили выражать СВОИ чувства и СВОИ эмоции через слова автора».</p>
-                </div>
-                
-                <div style="clear: both;"></div> <!-- Очистка обтекания перед финальным блоком -->
-
-                <h3 style="margin-top: 1.5rem;">Формат занятий и связь:</h3>
-                <ul style="list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem;">
-                    <li>Занятия проходят 1-2 раза в неделю по 1-2 часа.</li>
-                    <li>Первая встреча — знакомство, выявление ваших целей и честный разговор о перспективах.</li>
-                    <li>Оплата обсуждается индивидуально.</li>
-                    <li>Связь и запись по телефону: <strong>8 (953) 969-16-37</strong></li>
-                </ul>
-                
-                <p style="margin-top: 2rem; font-size: 1.5rem; text-align: center; font-weight: bold;">Открывайте своё сердце искусству. Я помогу вам сделать первый шаг!</p>
-            </section>
-        </main>
-
-        <div id="xpPopupContainer">
+        <canvas id="bg" aria-hidden="true"></canvas>
+        <aside class="xp-loader" aria-label="Инна Тарада">
             <div class="xp-window">
-                <div class="xp-title-bar">
-                    <div class="xp-title-text">InnaMalware.exe</div>
-                    <div class="xp-title-controls">
-                        <button class="xp-close-btn" id="xpCloseBtn">X</button>
-                    </div>
-                </div>
-                <div class="xp-window-body">
-                    <div class="xp-content">
-                        <p><strong>Критик:</strong> "Имя Фамилия"</p>
-                        <hr style="margin: 10px 0; border: 0; border-top: 1px solid #ccc;">
-                        <p>1 сентября 2023 года золотой юбилей отмечает ИННА БОРИСОВНА ТАРАДА!</p>
-                        <br>
-                        <p>Трудно поверить, что прошло 28 лет с того дня, как в труппу театра вошла высокая, стройная, с огромными сияющими глазами молодая актриса! В её облике было что-то несовременное, поэтическое, чеховское. Дебют её состоялся в классической комедии А.Н. Островского «Волки и овцы» ролью красавицы и авантюристки Глафиры Алексеевны.</p>
-                        <br>
-                        <p>Служение театру Инна воспринимает как миссию творить добро и увлекать людей к высотам духа, поддерживая их в во всех жизненных ситуациях - радостных и трудных. Суть Инны в необыкновенной созидательной энергии, она - фейерверк человеческих проявлений в действиях и поступках!</p>
-                        <br>
-                        <p>Есть ли место в Туле и области, где бы Инна Тарада не появилась со своими моноспектаклями о Высоцком и Влади, Ахматовой и Гумилеве, Цветаевой и Эфроне, Маяковском и Брик...? Она легка на подъем, всегда с улыбкой и хорошим настроением: снимается в кино, выступает в библиотеках и музеях, занимается со студентами музыкального училища им. А.С. Даргомыжского, ведет юбилеи, вечера,  детские праздники, свадьбы. В Университете нефтяников (Москва) на студенческом Пушкинском фестивале занимает со своим коллективом первые места!</p>
-                        <br>
-                        <p>Родившись в Бийске, в Туле актриса обрела вторую родину: здесь живут её дочь Юлианна и мама, здесь она продолжает служить своему театру!</p>
-                        <br>
-                        <p>Коллеги сердечно поздравляют Инну Борисовну Тараду с Днем рождения, желают и дальше не уставать, творить, любить!</p>
-                        <br>
-                        <p style="text-align: center; font-weight: bold;">С ЮБИЛЕЕМ!</p>
-                    </div>
-                    <div class="xp-footer">
-                        <button id="xpOkBtn" class="xp-button">OK</button>
-                    </div>
+                <div class="xp-title">Инна Тарада</div>
+                <div class="xp-body" role="status">
+                    <p>Загрузка сцены…</p>
+                    <div class="xp-progress" aria-hidden="true"><i></i></div>
                 </div>
             </div>
-        </div>
-        <div id="xpWelcomePopupContainer">
-            <div class="xp-window">
-                <div class="xp-title-bar">
-                    <div class="xp-title-text">Welcome.exe</div>
-                    <div class="xp-title-controls">
-                        <button class="xp-close-btn" id="xpWelcomeCloseBtn">X</button>
-                    </div>
-                </div>
-                <div class="xp-window-body">
-                    <div class="xp-content" style="height: auto; margin-bottom: 20px;">
-                        <div style="display: flex; align-items: center; gap: 15px;">
-                            <div style="width: 32px; height: 32px; background: #3593ff; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; font-weight: bold; font-family: serif;">i</div>
-                            <div>
-                                <p style="font-weight: bold;">Добро пожаловать!</p>
-                                <p style="margin-top: 5px;">Всем любви, позитива и приятного просмотра.</p>
-                                <p style="margin-top: 1px;">Сайт сделан Владиславом "GuyBeneathTheVie" Кузякиным.</p>
-                            </div>
+        </aside>
+
+        <main>
+            <section class="page" id="bio" aria-labelledby="bio-title" tabindex="-1">
+                <a class="back-to-menu" href="#menu" aria-label="Вернуться в главное меню">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5" /></svg>
+                    <span>В меню</span>
+                </a>
+                <header>
+                    <h1 id="bio-title">Биография</h1>
+                </header>
+
+                <section id="bioSection">
+                    <div class="bio-row">
+                        <template data-page-image><img id="Portrait" src="./images/pageimages/bio/Portrait.jpg" alt="Портрет Инны Тарады" loading="lazy"></template>
+                        <div class="bio-copy">
+                            <p><strong>Инна Борисовна Тарада</strong> — известная российская актриса театра и кино, родилась 1 сентября 1973 года в городе Бийске. Её творческий путь — это история огромной любви к искусству и людям. История, которая привела её из далекого алтайского города на подмостки Тульского академического театра драмы, ставшего для неё второй родиной.</p>
+                            <p>Мечта о сцене привела Инну Борисовну в Ярославский государственный театральный институт, который она успешно окончила. А в 1995 году началась её яркая глава в Туле. Именно здесь, в Тульском академическом театре драмы, раскрылся её многогранный талант. Театральный дебют актрисы состоялся в спектакле «Волки и овцы» А.Н. Островского, где она блестяще исполнила роль Глафиры Алексеевны.</p>
+                            <p>За тридцать лет служения сцене Инна Тарада воплотила десятки разнообразных образов — от комедийных до драматических. Её репертуар поражает своей широтой:</p>
                         </div>
                     </div>
-                    <div class="xp-footer">
-                        <button id="xpWelcomeOkBtn" class="xp-button">OK</button>
+
+                    <div class="bio-row bio-row--repertoire">
+                        <template data-page-image><img id="Th1" src="./images/pageimages/bio/Th1.jpg" alt="Инна Тарада на театральной сцене" loading="lazy"></template>
+                        <ul>
+                            <li>«ВАЛЬКИРИЯ - "КВАРТЕТ" Рональд Харвуд (2025)»</li>
+                            <li>«ЭММА ВИКТОРОВНА - "НОМЕР С ФРУКТАМИ" Александр Коровкин (2023)»</li>
+                            <li>«МАНЯ - "СОКРОВЕННАЯ ЛЮБОВЬ" Андрей Платонов (2022)»</li>
+                            <li>«МЭРИ СМИТ - "ПАПА В ПАУТИНЕ" Рэй Куни (2022)»</li>
+                            <li>«НАСТАСЬЯ ПЕТРОВНА ЗЯБЛОВА - "ДЯДЮШКИН СОН" Ф.М. Достоевский (2021)»</li>
+                            <li>«БЕЛИНА - "МНИМЫЙ БОЛЬНОЙ" Жан-Батист Мольер (2020)»</li>
+                            <li>«ВЛАДЫКИНА - "104 СТРАНИЦЫ ПРО ЛЮБОВЬ" Эдвард Радзинский (2020)»</li>
+                            <li>«ПЕПИТА - "АВАНТЮРИСТ (БЛЭЗ)" Клод Манье (2019)»</li>
+                            <li>«МАРИНА - "ЗЕМЛЯ ЭЛЬЗЫ" Ярослава Пулинович (2018)»</li>
+                            <li class="bio-list-more">...и многие другие.</li>
+                        </ul>
                     </div>
-                </div>
-            </div>
-        </div>
-        <!-- xp-popup.js и carousel.js импортируются из main_s_v2.js; повторный запуск не нужен. -->
+
+                    <div class="bio-row">
+                        <template data-page-image><img id="veterPeremen" src="./images/pageimages/bio/veterPeremen.jpg" alt="Инна Тарада в спектакле «Ветер перемен»" loading="lazy"></template>
+                        <div class="bio-copy">
+                            <p>Особое место в творчестве актрисы занимают поэтические моноспектакли, посвящённые жизни и творчеству легендарных личностей: <strong>Высоцкого и Влади, Ахматовой и Гумилева, Цветаевой и Эфрона, Маяковского и Брик</strong>. В этих работах она выступает не только как исполнитель, но и как автор, глубоко исследуя и чувствуя судьбы великих людей.</p>
+                            <p>За свои заслуги в 2022 году актриса была награждена Почётной грамотой Министерства культуры Тульской области. Сегодня Инна Борисовна стоит на службе в театре, радуя зрителей новыми ролями, также активно занимается общественной деятельностью: проводит творческие встречи, работает с молодёжью и студентами. В Туле живёт её семья — дочь Юлианна (студент исторического факультета МГУ имени Ломоносова) и мама, для которых актриса является надёжной опорой и вдохновителем.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section class="page" id="filmography" aria-labelledby="filmography-title" tabindex="-1">
+                <a class="back-to-menu" href="#menu" aria-label="Вернуться в главное меню">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5" /></svg>
+                    <span>В меню</span>
+                </a>
+                <header>
+                    <h1 id="filmography-title">Фильмография</h1>
+                </header>
+                <section class="filmography-copy">
+                    <h2>Роли в кино</h2>
+                    <ul class="film-list">
+                        <li><strong>2023</strong> — Лихорадка — сестра Иванова</li>
+                        <li><strong>2020</strong> — Мир! Дружба! Жвачка! — женщина-покупательница <em>(в титрах — Инна Точилина)</em></li>
+                        <li><strong>2018</strong> — Челночницы. Продолжение — прокурор</li>
+                        <li><strong>2016</strong> — Фальшивая нота — эпизод</li>
+                        <li><strong>2016</strong> — От осины не родятся апельсины — эпизод</li>
+                        <li><strong>2016</strong> — Адвокат-9 (сериал) — По местам стоять | 10-я серия — Тамара Евгеньевна Антонова (мама Вики)</li>
+                        <li><strong>2014–2015</strong> — Степные волки — жена Пахарева</li>
+                        <li><strong>2014</strong> — Красивая жизнь — эпизод</li>
+                        <li><strong>2014</strong> — Год в Тоскане — эпизод</li>
+                        <li><strong>2014</strong> — Воскресение (фильм‑спектакль) — Mariette</li>
+                        <li><strong>2014</strong> — Архипелаг — Надька</li>
+                        <li><strong>2013</strong> — Москва. Три вокзала (сериал) — Опасные игры | 154-я серия — эпизод <em>(в титрах — Инна Точилина)</em></li>
+                        <li><strong>2009</strong> — Райские яблочки. Жизнь продолжается — эпизод</li>
+                        <li><strong>2009</strong> — Безмолвный свидетель-3 (сериал) — Тихушник | 93-я серия — Варвара</li>
+                        <li><strong>2008</strong> — Райские яблочки — эпизод</li>
+                        <li><strong>2008</strong> — Преступление будет раскрыто (сериал) — Капкан для бабочек | 12-я серия — эпизод <em>(в титрах — Инна Точилина)</em></li>
+                    </ul>
+                    <p class="film-source">Подробнее на <a href="https://www.kino-teatr.ru/kino/acter/w/ros/258311/works/" target="_blank" rel="noopener noreferrer">Кино-Театр.РУ</a></p>
+                </section>
+                <section id="filmographyPhotos">
+                    <template data-page-image><img src="./images/pageimages/filmography/Lichoradka2023.jpg" alt="Кадр из сериала «Лихорадка»" loading="lazy"></template>
+                    <template data-page-image><img src="./images/pageimages/filmography/Lichoradka2023_2.jpg" alt="Инна Тарада в сериале «Лихорадка»" loading="lazy"></template>
+                    <template data-page-image><img src="./images/pageimages/filmography/StepniyeVolki.jpg" alt="Кадр из сериала «Степные волки»" loading="lazy"></template>
+                </section>
+            </section>
+
+            <section class="page" id="certificates" aria-labelledby="certificates-title" tabindex="-1">
+                <a class="back-to-menu" href="#menu" aria-label="Вернуться в главное меню">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5" /></svg>
+                    <span>В меню</span>
+                </a>
+                <header>
+                    <h1 id="certificates-title">Грамоты</h1>
+                </header>
+                <section>
+                    <div class="section-intro">
+                        <h2>Документы, которые остаются за кулисами</h2>
+                    </div>
+
+                    <div class="certificate-wall" data-certificate-gallery aria-label="Галерея сертификатов">
+                        <button class="certificate-card certificate-card--feature" type="button" data-certificate aria-label="Открыть сертификат 01">
+                            <template data-page-image><img src="./images/certificates/3x5Pz_dSC3-cOjGF1sOk4WeUOA2_7gSbBOgHqYXE-V0-BKoUdDM9uKGB0OjTajFadmfcSJasB-Umck8uqe_QNSeq.jpg" alt="Сертификат 01" loading="lazy"></template>
+                            <span class="certificate-card__label">01 / архив</span>
+                        </button>
+                        <button class="certificate-card certificate-card--feature" type="button" data-certificate aria-label="Открыть сертификат 02">
+                            <template data-page-image><img src="./images/certificates/nwFYfgI_zEApyO3LCWqaCIjC-ZztGcHiEDtmIM5Ui9v-YNMK-MPU7zVmCw51l6xILmg8QRFjyJUcKNrngUqvZAm2.jpg" alt="Сертификат 02" loading="lazy"></template>
+                            <span class="certificate-card__label">02 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 03">
+                            <template data-page-image><img src="./images/certificates/UJumEUPtnqMcn3sGJX_GdhFO8fXhSkvGbusWfWpDYtliP0upiTvwPMNIlp0CvhelPBx7JMu5AyBGfQ2TE_s0HeQn.jpg" alt="Сертификат 03" loading="lazy"></template>
+                            <span class="certificate-card__label">03 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 04">
+                            <template data-page-image><img src="./images/certificates/uKMI-1L42aL_7XRjkjDCEE7DjBuZydrHVbHCFLaZzuy4bNNhxx8xyhObi024lam31y_Y0zS9S495pmwHIVP-n062.jpg" alt="Сертификат 04" loading="lazy"></template>
+                            <span class="certificate-card__label">04 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 05">
+                            <template data-page-image><img src="./images/certificates/photo_1_2026-08-26_14-20-26.jpg" alt="Сертификат 05" loading="lazy"></template>
+                            <span class="certificate-card__label">05 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 06">
+                            <template data-page-image><img src="./images/certificates/photo_2_2026-08-26_14-20-26.jpg" alt="Сертификат 06" loading="lazy"></template>
+                            <span class="certificate-card__label">06 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 07">
+                            <template data-page-image><img src="./images/certificates/photo_3_2026-08-26_14-20-26.jpg" alt="Сертификат 07" loading="lazy"></template>
+                            <span class="certificate-card__label">07 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 08">
+                            <template data-page-image><img src="./images/certificates/photo_4_2026-08-26_14-20-26.jpg" alt="Сертификат 08" loading="lazy"></template>
+                            <span class="certificate-card__label">08 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 09">
+                            <template data-page-image><img src="./images/certificates/photo_5_2026-08-26_14-20-26.jpg" alt="Сертификат 09" loading="lazy"></template>
+                            <span class="certificate-card__label">09 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 10">
+                            <template data-page-image><img src="./images/certificates/photo_6_2026-08-26_14-20-26.jpg" alt="Сертификат 10" loading="lazy"></template>
+                            <span class="certificate-card__label">10 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 11">
+                            <template data-page-image><img src="./images/certificates/photo_7_2026-08-26_14-20-26.jpg" alt="Сертификат 11" loading="lazy"></template>
+                            <span class="certificate-card__label">11 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 12">
+                            <template data-page-image><img src="./images/certificates/photo_8_2026-08-26_14-20-26.jpg" alt="Сертификат 12" loading="lazy"></template>
+                            <span class="certificate-card__label">12 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 13">
+                            <template data-page-image><img src="./images/certificates/photo_9_2026-08-26_14-20-26.jpg" alt="Сертификат 13" loading="lazy"></template>
+                            <span class="certificate-card__label">13 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 14">
+                            <template data-page-image><img src="./images/certificates/photo_10_2026-08-26_14-20-26.jpg" alt="Сертификат 14" loading="lazy"></template>
+                            <span class="certificate-card__label">14 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 15">
+                            <template data-page-image><img src="./images/certificates/photo_11_2026-08-26_14-20-26.jpg" alt="Сертификат 15" loading="lazy"></template>
+                            <span class="certificate-card__label">15 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 16">
+                            <template data-page-image><img src="./images/certificates/photo_12_2026-08-26_14-20-26.jpg" alt="Сертификат 16" loading="lazy"></template>
+                            <span class="certificate-card__label">16 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 17">
+                            <template data-page-image><img src="./images/certificates/photo_13_2026-08-26_14-20-26.jpg" alt="Сертификат 17" loading="lazy"></template>
+                            <span class="certificate-card__label">17 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 18">
+                            <template data-page-image><img src="./images/certificates/photo_14_2026-08-26_14-20-26.jpg" alt="Сертификат 18" loading="lazy"></template>
+                            <span class="certificate-card__label">18 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 19">
+                            <template data-page-image><img src="./images/certificates/photo_15_2026-08-26_14-20-26.jpg" alt="Сертификат 19" loading="lazy"></template>
+                            <span class="certificate-card__label">19 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 20">
+                            <template data-page-image><img src="./images/certificates/photo_16_2026-08-26_14-20-26.jpg" alt="Сертификат 20" loading="lazy"></template>
+                            <span class="certificate-card__label">20 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 21">
+                            <template data-page-image><img src="./images/certificates/photo_17_2026-08-26_14-20-26.jpg" alt="Сертификат 21" loading="lazy"></template>
+                            <span class="certificate-card__label">21 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 22">
+                            <template data-page-image><img src="./images/certificates/photo_18_2026-08-26_14-20-26.jpg" alt="Сертификат 22" loading="lazy"></template>
+                            <span class="certificate-card__label">22 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 23">
+                            <template data-page-image><img src="./images/certificates/photo_19_2026-08-26_14-20-26.jpg" alt="Сертификат 23" loading="lazy"></template>
+                            <span class="certificate-card__label">23 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 24">
+                            <template data-page-image><img src="./images/certificates/photo_20_2026-08-26_14-20-26.jpg" alt="Сертификат 24" loading="lazy"></template>
+                            <span class="certificate-card__label">24 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 25">
+                            <template data-page-image><img src="./images/certificates/photo_21_2026-08-26_14-20-26.jpg" alt="Сертификат 25" loading="lazy"></template>
+                            <span class="certificate-card__label">25 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 26">
+                            <template data-page-image><img src="./images/certificates/photo_22_2026-08-26_14-20-26.jpg" alt="Сертификат 26" loading="lazy"></template>
+                            <span class="certificate-card__label">26 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 27">
+                            <template data-page-image><img src="./images/certificates/photo_23_2026-08-26_14-20-26.jpg" alt="Сертификат 27" loading="lazy"></template>
+                            <span class="certificate-card__label">27 / архив</span>
+                        </button>
+                        <button class="certificate-card" type="button" data-certificate aria-label="Открыть сертификат 28">
+                            <template data-page-image><img src="./images/certificates/photo_24_2026-08-26_14-20-26.jpg" alt="Сертификат 28" loading="lazy"></template>
+                            <span class="certificate-card__label">28 / архив</span>
+                        </button>
+                        <button class="certificate-card certificate-card--wide" type="button" data-certificate aria-label="Открыть сертификат 29">
+                            <template data-page-image><img src="./images/certificates/photo_25_2026-08-26_14-20-26.jpg" alt="Сертификат 29" loading="lazy"></template>
+                            <span class="certificate-card__label">29 / архив</span>
+                        </button>
+                    </div>
+                </section>
+            </section>
+
+            <section class="page" id="theatre" aria-labelledby="theatre-title" tabindex="-1">
+                <a class="back-to-menu" href="#menu" aria-label="Вернуться в главное меню">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5" /></svg>
+                    <span>В меню</span>
+                </a>
+                <header>
+                    <h1 id="theatre-title">Сцена и жизнь</h1>
+                </header>
+
+                <section id="theatreSection" class="clearfix">
+
+                    <h2>Моноспектакли: Разговор по душам</h2>
+                    <p>Особая, пронзительная грань таланта Инны Тарады раскрывается в жанре моноспектакля. Это самый честный, обнаженный формат театрального искусства, где нет пышных декораций, за которыми можно укрыться. На сцене остаются лишь актриса, великая поэзия и затаивший дыхание зритель. Через строки гениальных авторов она ведет откровенный разговор о любви, трагических изломах судьбы и быстротечности времени.</p>
+
+                    <ul class="poster-list">
+                        <li>
+                            <strong>«Я тебя отвоюю у всех земель, у всех небес…»</strong><br>
+                            <span>Посвящение пронзительному творчеству и трагической судьбе Марины Цветаевой.</span>
+                            <template data-page-image><img src="./images/pageimages/theatre/poster_tsvetaeva.jpg" alt="Афиша моноспектакля по Цветаевой" class="mono-poster" loading="lazy"></template>
+                        </li>
+                        <li>
+                            <strong>«Любовь — это сердце всего!»</strong><br>
+                            <span>Страстное погружение в мятежную лирику Владимира Маяковского.</span>
+                            <template data-page-image><img src="./images/pageimages/theatre/poster_mayakovsky.jpg" alt="Афиша моноспектакля по Маяковскому" class="mono-poster" loading="lazy"></template>
+                        </li>
+                        <li>
+                            <strong>«Я люблю — и, значит, я живу!»</strong><br>
+                            <span>Глубокая исповедь на основе книги Марины Влади «Владимир, или Прерванный полет», повествующая о жизни Владимира Высоцкого.</span>
+                            <template data-page-image><img src="./images/pageimages/theatre/poster_vysotsky.jpg" alt="Афиша моноспектакля о Высоцком" class="mono-poster" loading="lazy"></template>
+                        </li>
+                        <li>
+                            <strong>«Свеча горела»</strong><br>
+                            <span>Трогательный поэтический моноспектакль, вошедший в авторскую рубрику «Калейдоскоп судеб».</span>
+                            <template data-page-image><img src="./images/pageimages/theatre/poster_svecha_gorela.jpg" alt="Афиша спектакля Свеча горела" class="mono-poster" loading="lazy"></template>
+                        </li>
+                        <li>
+                            <strong>«Ветер перемен»</strong><br>
+                            <span>Историко-поэтическое путешествие из рубрики «Калейдоскоп судеб».</span>
+                            <template data-page-image><img src="./images/pageimages/theatre/poster_veter_peremen.jpg" alt="Афиша спектакля Ветер перемен" class="mono-poster" loading="lazy"></template>
+                        </li>
+                    </ul>
+
+                    <hr>
+
+                    <template data-page-image><img src="./images/pageimages/theatre/InnaWithInna.jpg" alt="" class="theatre-float-right" loading="lazy"></template>
+
+                    <h2>Служение Тульскому Академическому Театру Драмы</h2>
+                    <p>Сцена стала для Инны Тарады не просто профессией, а настоящим домом — пространством, где оживают самые сложные судьбы и искренние чувства. За годы преданного служения искусству она воплотила целую плеяду ярких образов: от лукавых комедийных героинь до глубоких, надломленных драматических персонажей. Каждое появление на подмостках — это прожитая жизнь, отданная зрителю без остатка.</p>
+
+                    <h3>Роли текущего репертуара:</h3>
+                    <ul class="roles-list">
+                        <li><strong>ФЛИПОТ</strong> — «ТАРТЮФ» Ж.-Б. Мольер (2025)</li>
+                        <li><strong>ДОРОТЕЯ</strong> — «СОБАКА НА СЕНЕ» Лопе де Вега (2024)</li>
+                        <li>«МЫ С ВАМИ ГДЕ-ТО ВСТРЕЧАЛИСЬ» (2021)</li>
+                        <li>«НА ВСЮ ОСТАВШУЮСЯ ЖИЗНЬ..» (2021)</li>
+                    </ul>
+
+                    <h3>Избранные роли прошлых лет:</h3>
+                    <ul class="roles-list">
+                        <li><strong>ВАЛЬКИРИЯ</strong> — «КВАРТЕТ» Р. Харвуд (2025)</li>
+                        <li><strong>ЭММА ВИКТОРОВНА</strong> — «НОМЕР С ФРУКТАМИ» А. Коровкин (2023)</li>
+                        <li><strong>МАНЯ</strong> — «СОКРОВЕННАЯ ЛЮБОВЬ» А. Платонов (2022)</li>
+                        <li><strong>МЭРИ СМИТ</strong> — «ПАПА В ПАУТИНЕ» Р. Куни (2022)</li>
+                        <li><strong>НАСТАСЬЯ ПЕТРОВНА ЗЯБЛОВА</strong> — «ДЯДЮШКИН СОН» Ф.М. Достоевский (2021)</li>
+                        <li><strong>БЕЛИНА</strong> — «МНИМЫЙ БОЛЬНОЙ» Ж.-Б. Мольер (2020)</li>
+                        <li><strong>ВЛАДЫКИНА</strong> — «104 СТРАНИЦЫ ПРО ЛЮБОВЬ» Э. Радзинский (2020)</li>
+                        <li><strong>ПЕПИТА</strong> — «АВАНТЮРИСТ (БЛЭЗ)» К. Манье (2019)</li>
+                        <li><strong>МАРИНА</strong> — «ЗЕМЛЯ ЭЛЬЗЫ» Я. Пулинович (2018)</li>
+                        <li><strong>ГЛАША и БАБА</strong> — «ГРЕХ» Л.Н. Толстой (2018)</li>
+                        <li><strong>МАДАМ КАССЭН</strong> — «ПОСЛЕДНЯЯ ЛЮБОВЬ ДОН ЖУАНА» Э.-Э. Шмитт (2018)</li>
+                        <li><strong>Сочинитель и исполнитель</strong> — «… Я ВЫШЕЛ НА ПОДМОСТКИ…» По песням и стихам В.С. Высоцкого (2018)</li>
+                        <li><strong>ХОР, певица</strong> — «ПРИЗРАКИ ЭЛЛАДЫ» С. Мамонтов, комп. В. Поленов (2017)</li>
+                        <li><strong>ЛАРИСА ШТЕПЕНКО</strong> — «БЕЛАЯ АКАЦИЯ» В. Масс, М. Червинский (2017)</li>
+                        <li><strong>ХЕЛЯ</strong> — «ЗА ДВУМЯ ЗАЙЦАМИ» М. Старицкий (2015)</li>
+                        <li><strong>ЭЛЕН ДЮБАР</strong> — «ВИННАЯ КОМЕДИЯ (СУПНИЦА)» Р. Ламуре (2015)</li>
+                        <li><strong>СТРАННЫЕ ЛЮДИ</strong> — «ОТЧЕГО ЛЮДИ НЕ ЛЕТАЮТ…» По мотивам драмы А.Н. Островского (2015)</li>
+                        <li><strong>АДДИ ОПРАКСИНА</strong> — «ПИКОВЫЙ ВАЛЕТ» Б. Акунин (2014)</li>
+                        <li><strong>ДЖУЛЬЕТТА</strong> — «КАРНАВАЛ В ВЕРОНЕ» Г. Горин (2014)</li>
+                        <li><strong>ИЛОНА</strong> — «ПАЛАТА БИЗНЕС-КЛАССА» А. Коровкин (2012)</li>
+                        <li><strong>MARIETTE</strong> — «ВОСКРЕСЕНИЕ» Л.Н. Толстой (2012)</li>
+                        <li><strong>МЭРИ</strong> — «БОИНГ-БОИНГ» М. Камолетти (2011)</li>
+                        <li><strong>АМЕЛИЯ</strong> — «ДЕРЕВЬЯ УМИРАЮТ СТОЯ» А. Касона (2011)</li>
+                        <li><strong>ДОНЬЯ ЛУИСА</strong> — «ДУЭНЬЯ» Р.Б. Шеридан (2010)</li>
+                        <li><strong>Артистка хора</strong> — «СОКОЛЫ И ВОРОНЫ» А.И. Сумбатов-Южин (2009)</li>
+                        <li><strong>МАРЛЕН</strong> — «УЖИН ДУРАКОВ» Ф. Вебер (2009)</li>
+                        <li><strong>ДЕВИЦА ИЗ ЗАВЕДЕНИЯ МИССУРИ МАРТИН</strong> — «ЛЕДИ НА ДЕНЬ» О. Данилов (2008)</li>
+                        <li><strong>Кинто</strong> — «ТИФЛИССКИЕ СВАДЬБЫ (ХАНУМА)» А. Цагарели (2006)</li>
+                        <li><strong>ВТОРАЯ ДЕВКА</strong> — «СТРАСТИ ПО НИКИТЕ (ВЛАСТЬ ТЬМЫ)» Л.Н. Толстой (2006)</li>
+                        <li><strong>ПЕРВАЯ ПОДРУГА</strong> — «СВИДАНИЕ В ПРЕДМЕСТЬЕ» А. Вампилов (2006)</li>
+                        <li><strong>ДОНЬЯ ЛУИСА</strong> — «ИЗМЕНА» Р.Б. Шеридан (2002)</li>
+                    </ul>
+
+                </section>
+            </section>
+
+            <section class="page" id="tutoring" aria-labelledby="tutoring-title" tabindex="-1">
+                <a class="back-to-menu" href="#menu" aria-label="Вернуться в главное меню">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5" /></svg>
+                    <span>В меню</span>
+                </a>
+                <header>
+                    <h1 id="tutoring-title">Репетиторство</h1>
+                </header>
+                <section id="tutoringSection" class="clearfix">
+                    <template data-page-image><img src="./images/pageimages/tutoring/InnaWithKid.jpg" alt="" class="theatre-float-right" loading="lazy"></template>
+
+                    <h2>Инна Тарада: Педагог, который ведёт к мечте за руку</h2>
+                    <p><strong>Актриса театра и кино, опытный педагог и наставник Инна Борисовна Тарада приглашает на индивидуальные занятия по подготовке к поступлению в театральные вузы страны.</strong></p>
+
+                    <h3>Обо мне:</h3>
+                    <p>За моими плечами — 30-летний стаж служения искусству на сцене Тульского академического театра драмы и более 20 лет педагогической практики. Я помогаю <strong>талантливым</strong> юношам и девушкам не просто подготовиться к экзаменам, а поверить в себя и обрести свой голос.</p>
+
+                    <h3>Мой опыт:</h3>
+                    <ul>
+                        <li>Руководитель театральной студии «Пигмалион» в ТулГУ (2008–2019).</li>
+                        <li>Преподаватель в Колледже им. А.С. Даргомыжского (2021–2023), где вела дисциплины: «Мастерство актёра», «Сценическая речь», «Сценическое движение».</li>
+                        <li>Многократный лауреат 1 и 2 степеней Всероссийского молодёжного фестиваля «С веком наравне» (г. Москва).</li>
+                    </ul>
+
+                    <h3>Что я предлагаю:</h3>
+                    <p>Моя задача — не просто «натаскать» абитуриента, а раскрыть его индивидуальность.</p>
+                    <p><strong>Важный принцип моей работы — честность.</strong> Я всегда открыта к диалогу, но сразу предупреждаю: профессия актёра требует определённых природных данных и огромного труда. Если на первой встрече (или в процессе личного диалога) я понимаю, что у абитуриента есть серьёзные, неисправимые ограничения для сцены, я прямо говорю об этом. Я <strong>не берусь за работу с теми, кому сцена противопоказана</strong>, чтобы не тратить ваше время и деньги впустую и не давать ложных надежд.</p>
+
+                    <h3>Почему вам стоит выбрать занятия со мной?</h3>
+                    <p>Я не просто педагог. На период поступления я становлюсь для своих учеников надёжным наставником, который ведёт их <strong>ЗА РУКУ</strong>. Стрессы и комплексы мы оставляем за дверью. Я на связи 24/7, чтобы поддержать, подбодрить и помочь принять верное решение. В результате — 99.9% моих учеников поступают туда, куда мечтали.</p>
+
+                    <blockquote>
+                        <p>«Инна Борисовна приложила невероятное количество усилий, чтобы я смогла подготовить программу и показать её на достойном уровне! Теперь я студентка Ярославского государственного театрального института. Спасибо Вам большое!»</p>
+                    </blockquote>
+
+                    <blockquote>
+                        <p>«Мы продуктивно занимались всего год, но этого хватило, чтобы исполнить мечту всей моей жизни. 26 августа 2025 года я ПОСТУПИЛА в "Институт театральных искусств им. Народного артиста СССР И.Д. Кобзона". Мою благодарность Вам просто нельзя передать словами!»</p>
+                    </blockquote>
+
+                    <blockquote>
+                        <p>«С первого дня нашего знакомства и до последней минуты кропотливой работы Вы не переставали меня поддерживать. Именно Вы подобрали подходящую чтецкую программу, именно вы научили выражать СВОИ чувства и СВОИ эмоции через слова автора».</p>
+                    </blockquote>
+
+
+                    <h3>Формат занятий и связь:</h3>
+                    <ul>
+                        <li>Занятия проходят 1-2 раза в неделю по 1-2 часа.</li>
+                        <li>Первая встреча — знакомство, выявление ваших целей и честный разговор о перспективах.</li>
+                        <li>Оплата обсуждается индивидуально.</li>
+                        <li>Связь и запись по телефону: <a href="tel:+79539691637">8 (953) 969-16-37</a></li>
+                    </ul>
+
+                    <p class="tutoring-invitation">Открывайте своё сердце искусству. Я помогу вам сделать первый шаг!</p>
+                </section>
+            </section>
+        </main>
     </body>
 </html>

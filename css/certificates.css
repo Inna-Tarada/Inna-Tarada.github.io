@@ -1,65 +1,5 @@
-﻿/* ==========================================================================
-   Certificates gallery. The legacy filename is kept because it is already
-   referenced by index.html; the former 3D carousel has been removed.
-   ========================================================================== */
-
-.gallerySection {
-    grid-column: 2 / 22;
-    width: 100%;
-    max-width: 1500px;
-    justify-self: center;
-}
-
-/* The certificate page uses the same centered header grid as every other page. */
-#certificates > header {
-    grid-column: 2 / 22;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(1rem, 2.5vw, 2.5rem);
-    width: 100%;
-    max-width: 1500px;
-    justify-self: center;
-}
-
-.section-header__copy {
-    min-width: 0;
-}
-
-.back-to-menu {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 0.55rem;
-    min-height: 2.9rem;
-    padding: 0.65rem 1rem 0.65rem 0.8rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: rgba(100, 181, 246, 0.08);
-    color: var(--ink);
-    cursor: pointer;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease;
-}
-
-.back-to-menu:hover {
-    border-color: var(--accent-bright);
-    background: var(--accent-soft);
-    color: var(--accent-bright);
-    transform: translateY(-2px);
-}
-
-.back-to-menu svg {
-    width: 1.15rem;
-    height: 1.15rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.7;
+body.lightbox-open {
+    overflow: hidden;
 }
 
 .section-intro {
@@ -70,22 +10,9 @@
     border-bottom: 1px solid var(--line);
 }
 
-.section-intro .section-eyebrow {
-    grid-column: 1 / -1;
-    margin-bottom: -0.25rem;
-}
-
 .section-intro h2 {
     max-width: 28ch;
     margin: 0;
-}
-
-.section-intro > p:last-child {
-    max-width: 48ch;
-    margin: 0;
-    color: var(--ink-muted);
-    font-size: 0.96rem;
-    line-height: 1.65;
 }
 
 /* A responsive masonry wall keeps each document's original proportions while
@@ -176,7 +103,7 @@
     transform: translateY(0);
 }
 
-/* Lightbox is created by scripts/carousel.js to keep gallery markup readable. */
+
 .certificate-lightbox {
     position: fixed;
     inset: 0;
@@ -196,6 +123,7 @@
 }
 
 .certificate-lightbox.is-open {
+    transition-property: opacity;
     opacity: 1;
     visibility: visible;
 }
@@ -296,42 +224,7 @@
     }
 }
 
-@media (max-width: 900px) {
-    #certificates > header {
-        grid-column: 1;
-    }
-
-    .gallerySection {
-        grid-column: 1;
-        max-width: none;
-    }
-
-    .section-intro {
-        display: block;
-    }
-
-    .section-intro .section-eyebrow {
-        grid-column: 1;
-    }
-}
-
 @media (max-width: 600px) {
-    #certificates > header {
-        grid-template-columns: 1fr;
-        align-items: flex-start;
-        gap: 1rem;
-    }
-
-    .back-to-menu {
-        min-height: 2.6rem;
-        padding: 0.55rem 0.75rem;
-        font-size: 0.68rem;
-    }
-
-    .back-to-menu span {
-        display: none;
-    }
-
     .certificate-wall {
         columns: 2 130px;
         column-gap: 0.5rem;
@@ -369,14 +262,6 @@
 }
 
 @media (max-width: 380px) {
-    #certificates > header {
-        display: grid;
-    }
-
-    .back-to-menu {
-        margin-top: 0;
-    }
-
     .certificate-wall {
         columns: 1;
     }

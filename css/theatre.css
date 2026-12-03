@@ -1,15 +1,6 @@
-﻿/* ==========================================================================
-   Theatre and tutoring: long-form editorial content with poster-led rhythm.
-   ========================================================================== */
+﻿
 
-#theatreSection,
-#tutoringSection {
-    grid-column: 2 / 22;
-    max-width: 1500px;
-}
-
-.theatre-float-right,
-.theatre-float-left {
+.theatre-float-right {
     width: min(42%, 450px);
     margin-top: 0.35rem;
     margin-bottom: 1.5rem;
@@ -18,39 +9,33 @@
     box-shadow: 0 20px 52px rgba(0, 0, 0, 0.42);
     object-fit: cover;
     filter: saturate(0.88) contrast(1.04);
-}
-
-.theatre-float-right {
     float: right;
     margin-left: clamp(1.25rem, 3vw, 2.35rem);
 }
 
-.theatre-float-left {
-    float: left;
-    margin-right: clamp(1.25rem, 3vw, 2.35rem);
-}
 
-/* Monologue posters read as a compact archive rather than isolated cards. */
-#theatreSection > ul:first-of-type {
+.poster-list {
+    list-style: none;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-    margin: 1.5rem 0 2.5rem !important;
+    margin: 1.5rem 0 2.5rem;
 }
 
-#theatreSection > ul:first-of-type > li {
-    margin: 0 !important;
-    padding: 1.1rem !important;
-    border: 1px solid var(--line) !important;
-    border-left: 3px solid var(--accent) !important;
+.poster-list > li {
+    margin: 0;
+    padding: 1.1rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
     border-radius: var(--radius-sm);
     background: rgba(255, 255, 255, 0.025);
 }
 
-#theatreSection > ul:first-of-type strong {
-    color: var(--accent-bright) !important;
-    font-family: Georgia, "Times New Roman", serif !important;
-    font-size: 1.15rem !important;
+.poster-list strong {
+    color: var(--accent-bright);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
     font-weight: 500;
 }
 
@@ -88,12 +73,38 @@
     transform: translateX(5px);
 }
 
-#tutoringSection > div[style*="background"] {
-    border: 1px solid var(--line) !important;
-    border-left: 3px solid var(--accent) !important;
-    border-radius: var(--radius-sm) !important;
-    background: rgba(100, 181, 246, 0.07) !important;
+blockquote {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    font-style: italic;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: rgba(100, 181, 246, 0.07);
     box-shadow: var(--shadow-soft);
+}
+
+.tutoring-invitation {
+    margin-top: 2rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+#tutoringSection h3,
+#theatreSection h3 {
+    margin-top: 1.5rem;
+}
+
+#tutoringSection ul,
+.roles-list {
+    padding-left: 1.5rem;
+}
+
+#theatreSection hr {
+    clear: both;
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 1rem 0 3rem;
 }
 
 .clearfix::after {
@@ -103,14 +114,7 @@
 }
 
 @media (max-width: 900px) {
-    #theatreSection,
-    #tutoringSection {
-        grid-column: 1;
-        max-width: none;
-    }
-
-    .theatre-float-right,
-    .theatre-float-left {
+    .theatre-float-right {
         float: none;
         display: block;
         width: 100%;
@@ -121,19 +125,18 @@
 }
 
 @media (max-width: 700px) {
-    #theatreSection > ul:first-of-type {
+    .poster-list {
         grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 600px) {
-    .theatre-float-right,
-    .theatre-float-left {
+    .theatre-float-right {
         max-width: 100%;
         border-radius: 0.75rem;
     }
 
-    #theatreSection > ul:first-of-type > li {
-        padding: 0.9rem !important;
+    .poster-list > li {
+        padding: 0.9rem;
     }
 }

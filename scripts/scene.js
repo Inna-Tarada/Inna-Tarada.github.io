@@ -3,8 +3,6 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-import './carousel.js';
-import './xp-popup.js';
 import { FloatingAnimation } from './floatingAnimation.js';
 
 // ========================= Динамическое разрешение =========================
@@ -18,49 +16,48 @@ class DynamicResolution {
         this.updateInterval = 300;
         this.lastUpdateTime = 0;
     }
-    
+
     update() {
         const currentTime = performance.now();
         const delta = currentTime - this.lastTime;
-        
+
         if (delta > 0) {
             const fps = 1000 / delta;
             this.frames.push(fps);
             if (this.frames.length > 30) this.frames.shift();
         }
-        
+
         this.lastTime = currentTime;
-        
+
         if (currentTime - this.lastUpdateTime > this.updateInterval && this.frames.length > 10) {
             this.adjustQuality();
             this.lastUpdateTime = currentTime;
         }
     }
-    
+
     adjustQuality() {
         if (this.frames.length === 0) return;
 
         const avgFPS = this.frames.reduce((a, b) => a + b) / this.frames.length;
         let newScale = this.currentScale;
-        
+
         if (avgFPS < this.targetFPS - 10) {
             newScale = Math.max(0.5, this.currentScale - 0.1);
         } else if (avgFPS > this.targetFPS + 15 && this.currentScale < 1) {
             newScale = Math.min(1, this.currentScale + 0.05);
         }
-        
+
         if (newScale !== this.currentScale) {
             this.currentScale = newScale;
             this.applyResolutionScale();
         }
     }
-    
+
     applyResolutionScale() {
-        const pixelRatio = Math.min(window.devicePixelRatio * this.currentScale, 2);
+        const pixelRatio = Math.min(window.devicePixelRatio, isMobile ? 1 : 2) * this.currentScale;
         this.renderer.setPixelRatio(pixelRatio);
-        console.log(`Dynamic resolution: scale ${this.currentScale.toFixed(2)}, pixelRatio ${pixelRatio.toFixed(2)}`);
     }
-    
+
     forceResolutionUpdate() {
         this.applyResolutionScale();
     }
@@ -69,18 +66,18 @@ class DynamicResolution {
 // ========================= Менеджер кнопочек =========================
 class ButtonManager {
     constructor() {
-        this.buttons = new Map(); 
+        this.buttons = new Map();
     }
-    
+
     onMouseMove(event) {
         mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
         mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
     }
-    
+
     addButton(buttonMesh, callback) {
         this.buttons.set(buttonMesh, callback);
     }
-    
+
     removeButton(buttonMesh) {
         this.buttons.delete(buttonMesh);
     }
@@ -88,9 +85,9 @@ class ButtonManager {
     onClick(event) {
 
         this.onMouseMove(event);
-        
+
         raycaster.setFromCamera(mouse, camera);
-        
+
         // Сборка всех мешей, даже дочерних
         const allMeshes = [];
         this.buttons.forEach((callback, buttonObject) => {
@@ -101,18 +98,18 @@ class ButtonManager {
                 }
             });
         });
-        
-        const intersects = raycaster.intersectObjects(allMeshes);
-        
+
+        const intersects = raycaster.intersectObjects(allMeshes, false);
+
         if (intersects.length > 0) {
             const clickedMesh = intersects[0].object;
-            
+
             // Поиск родительского объекта
             let parentObject = clickedMesh;
             while (parentObject.parent && !this.buttons.has(parentObject)) {
                 parentObject = parentObject.parent;
             }
-            
+
             const callback = this.buttons.get(parentObject);
             if (callback) {
                 callback();
@@ -130,10 +127,10 @@ class CameraController {
         this.targetLookAt = new THREE.Vector3();
         this.speed = 0.05;
         this.isMoving = false;
-        
+
         // Use a dummy object to calculate the target quaternion
         this.dummyCamera = new THREE.PerspectiveCamera();
-        
+
         this.cameraAngles = new Map();
         this.setupCameraAngles();
     }
@@ -188,13 +185,12 @@ class CameraController {
         this.dummyCamera.position.copy(this.camera.position);
         this.dummyCamera.lookAt(this.targetLookAt);
         const targetQuaternion = this.dummyCamera.quaternion;
-        
+
         const rotationAngle = this.camera.quaternion.angleTo(targetQuaternion);
 
         this.camera.position.lerp(this.targetPosition, this.speed);
-        
-        this.camera.quaternion.slerp(targetQuaternion, this.speed);
 
+        this.camera.quaternion.slerp(targetQuaternion, this.speed);
 
         if (positionDistance < 0.005 && rotationAngle < 0.01) {
             this.isMoving = false;
@@ -208,12 +204,9 @@ class CameraController {
     toScreenView() { return this.moveToAngle('screenView'); }
 }
 
-
 // ========================= Глобальные переменные =========================
 let Building, PhotoFrame1, PhotoFrameScreen1;
-let cameraController, buttonManager;
 let HitBoxTutoring, HitBoxTheatre, HitBoxBio, HitBoxFilmography, HitBoxCertificates;
-let dynamicResolution, floatingAnimation;
 
 // ========================= ХитБоксы =========================
 const HitBoxMaterial = new THREE.MeshBasicMaterial( {transparent: true, opacity: 0, color: "#FF00FF" } );
@@ -225,153 +218,11 @@ HitBoxBio = new THREE.Mesh(HitBoxDefaultG, HitBoxMaterial);
 HitBoxFilmography = new THREE.Mesh(HitBoxDefaultG, HitBoxMaterial);
 HitBoxCertificates = new THREE.Mesh(HitBoxDefaultG, HitBoxMaterial);
 
-// ========================= Инициализация =========================
-function initSystems(camera, renderer) {
-    cameraController = new CameraController(camera, renderer);
-    buttonManager = new ButtonManager();
-    dynamicResolution = new DynamicResolution(renderer, isMobile ? 50 : 60);
-    floatingAnimation = new FloatingAnimation();
-
-    console.log('Optimization systems loaded. Mobile:', isMobile);
-    
-    return { cameraController, buttonManager, dynamicResolution, floatingAnimation };
-}
-
-// ========================= Лоадинг менажер =========================
-const loadingManager = new THREE.LoadingManager();
-
-const loadingScreen = document.createElement('div');
-loadingScreen.id = 'loading-screen';
-loadingScreen.style.cssText = `
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: #000000; /* Чёрный фон классической загрузки */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 100000; /* Должен быть поверх всего, даже окон */
-    color: white;
-    font-family: Tahoma, 'Segoe UI', sans-serif; /* Шрифт системы */
-`;
-
-// Имитация логотипа Windows XP
-const logoText = document.createElement('div');
-logoText.innerHTML = '<span style="font-size: 40px; font-weight: bold; font-style: italic;">Microsoft <span style="color: #ff6b00;">Windows</span> <span style="color: #0058ee;">XP</span></span>';
-logoText.style.marginBottom = '50px';
-loadingScreen.appendChild(logoText);
-
-const loadingText = document.createElement('div');
-loadingText.id = 'loading-text';
-loadingText.textContent = 'Загрузка системы...';
-loadingText.style.cssText = `
-    font-size: 14px;
-    margin-bottom: 10px;
-`;
-
-const progressBarContainer = document.createElement('div');
-progressBarContainer.style.cssText = `
-    width: 250px;
-    height: 18px;
-    background: #000;
-    border: 2px solid #b2b2b2; /* Серая рамка загрузочной полосы XP */
-    border-radius: 4px;
-    padding: 2px;
-`;
-
-const progressBar = document.createElement('div');
-progressBar.id = 'progress-bar';
-progressBar.style.cssText = `
-    width: 0%;
-    height: 100%;
-    /* Классическая синяя полоса с разделением на квадратики */
-    background-image: repeating-linear-gradient(
-        to right,
-        #2540ff,
-        #2540ff 7px,
-        transparent 7px,
-        transparent 9px
-    );
-    transition: width 0.3s ease;
-`;
-
-const progressText = document.createElement('div');
-progressText.id = 'progress-text';
-progressText.textContent = '0%';
-progressText.style.cssText = `
-    margin-top: 10px;
-    font-size: 12px;
-    color: #b2b2b2;
-`;
-
-progressBarContainer.appendChild(progressBar);
-loadingScreen.appendChild(loadingText);
-loadingScreen.appendChild(progressBarContainer);
-loadingScreen.appendChild(progressText);
-document.body.appendChild(loadingScreen);
-
-loadingManager.onStart = function (url, itemsLoaded, itemsTotal) {
-    console.log('Started loading file: ' + url + '.\nLoaded ' + itemsLoaded + ' of ' + itemsTotal + ' files.');
-};
-
-let finalLoadTimer; // Создаем переменную для таймера
-
-loadingManager.onLoad = function () {
-    console.log('Менеджер сообщил о завершении... (проверяем)');
-    
-    // Если менеджер вызвал onLoad, но потом снова начал грузить,
-    // мы сбрасываем предыдущий таймер
-    clearTimeout(finalLoadTimer); 
-    
-    // Заводим таймер на 500мс. Если за это время новые файлы не начнут грузиться,
-    // значит загрузка РЕАЛЬНО завершена
-    finalLoadTimer = setTimeout(() => {
-        console.log('ФИНАЛЬНАЯ ЗАГРУЗКА ЗАВЕРШЕНА НА 100%!');
-        
-        loadingScreen.style.transition = 'opacity 0.5s ease';
-        loadingScreen.style.opacity = '0';
-        
-        setTimeout(() => {
-            // Убираем экран загрузки
-            loadingScreen.style.display = 'none';
-            
-            // Ищем и вызываем окно WELCOME
-            const welcomePopup = document.getElementById('xpWelcomePopupContainer');
-            
-            console.log("Блок Welcome.exe найден?:", welcomePopup !== null); // Для проверки в консоли
-            
-            if (welcomePopup) {
-                welcomePopup.style.display = 'flex';
-            } else {
-                console.error("ОШИБКА: HTML-код Welcome.exe не найден на странице!");
-            }
-        }, 500);
-    }, 500); // Время ожидания перед тем, как поверить менеджеру
-};
-
-loadingManager.onProgress = function (url, itemsLoaded, itemsTotal) {
-    console.log('Loading file: ' + url + '.\nLoaded ' + itemsLoaded + ' of ' + itemsTotal + ' files.');
-    
-    const progress = (itemsLoaded / itemsTotal) * 100;
-    progressBar.style.width = progress + '%';
-    progressText.textContent = Math.round(progress) + '%';
-};
-
-loadingManager.onError = function (url) {
-    console.log('There was an error loading ' + url);
-    loadingText.textContent = 'Критическая ошибка системы. Перезагрузите ПК.';
-    loadingText.style.color = '#ff5252';
-};
-
-//Инициализация сцены+камеры
 const scene = new THREE.Scene();
 window.scene = scene;
 
 const camera = new THREE.PerspectiveCamera(
-    isMobile ? 120 : 75,    
+    isMobile ? 120 : 75,
     window.innerWidth / window.innerHeight,
     0.1,
     1000
@@ -387,20 +238,18 @@ HitBoxCertificates.position.set( 0, 0, 0 );
 
 const renderer = new THREE.WebGLRenderer({
     canvas: document.querySelector('#bg'),
-    //antialias: !isMobile,
-    antialias: 1,
+    antialias: true,
     powerPreference: "high-performance"
 });
 
-dynamicResolution = new DynamicResolution(renderer, isMobile ? 50 : 60);
-
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1 : 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
 
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 
-initSystems(camera, renderer);
+const cameraController = new CameraController(camera, renderer);
+const buttonManager = new ButtonManager();
+const dynamicResolution = new DynamicResolution(renderer, isMobile ? 50 : 60);
+const floatingAnimation = new FloatingAnimation();
 
 //Свет
 //( 0.005, 6.4, -1.4 );
@@ -414,8 +263,8 @@ menuLight.intensity = 7;
 
 //Скабоксек
 function createSkyboxEquirectangular() {
-    const loader = new THREE.TextureLoader(loadingManager);
-    loader.load('../images/textures/whiteSkyBox.jpg', (texture) => {
+    const loader = new THREE.TextureLoader();
+    loader.load('./images/textures/whiteSkyBox.jpg', (texture) => {
         texture.mapping = THREE.EquirectangularReflectionMapping;
         scene.background = texture;
         scene.environment = texture;
@@ -434,7 +283,7 @@ function createProceduralSkybox() {
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext('2d', { alpha: false });
-    
+
     const gradient = ctx.createLinearGradient(0, 0, 0, height);
     gradient.addColorStop(0, '#0a0a1a');
     gradient.addColorStop(0.4, '#1a1030');
@@ -472,17 +321,17 @@ function createProceduralSkybox() {
     texture.minFilter = THREE.LinearMipmapLinearFilter;
     texture.magFilter = THREE.LinearFilter;
     texture.generateMipmaps = true;
-    
+
     const geometry = new THREE.SphereGeometry(500, 128, 64);
-    
+
     const material = new THREE.MeshBasicMaterial({
         map: texture,
         side: THREE.BackSide,
         toneMapped: true
     });
-    
+
     if (skyboxMesh) scene.remove(skyboxMesh);
-    
+
     skyboxMesh = new THREE.Mesh(geometry, material);
     skyboxMesh.name = 'Skybox';
     scene.add(skyboxMesh);
@@ -516,23 +365,23 @@ function createMobileOptimizedSkybox() {
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.minFilter = THREE.LinearFilter;
     texture.magFilter = THREE.LinearFilter;
-    
+
     const geometry = new THREE.SphereGeometry(500, 64, 32);
-    
+
     if (skyboxMesh) scene.remove(skyboxMesh);
-    
+
     skyboxMesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
         map: texture,
         side: THREE.BackSide
     }));
     skyboxMesh.name = 'Skybox';
     scene.add(skyboxMesh);
-    
+
     scene.background = null;
 }
 
 //Загрузка текстурок
-const textureLoader = new THREE.TextureLoader(loadingManager);
+const textureLoader = new THREE.TextureLoader();
 
 function loadTexture(path) {
     return new Promise((resolve, reject) => {
@@ -556,12 +405,12 @@ function loadTexture(path) {
     });
 }
 
-//Текстуры аплаятся уря :3 
+//Текстуры аплаятся уря :3
 function applyTextureToPhotoFrame(model, texture, targetName = 'Picture') {
     model.traverse((child) => {
         if (child.isMesh && child.material) {
             if (child.name.includes(targetName)) {
-                
+
                 if (child.material.dispose) {
                     child.material.dispose();
                 }
@@ -572,10 +421,9 @@ function applyTextureToPhotoFrame(model, texture, targetName = 'Picture') {
                     metalness: 0.1,
                     transparent: false,
                 });
-                
+
                 child.material = newMaterial;
                 child.material.needsUpdate = true;
-                console.log(`Текстура применена к объекту: ${child.name}`);
             }
         }
     });
@@ -588,9 +436,9 @@ ambientLight.intensity = 1.2;
 renderer.toneMappingExposure = 0.7;
 
 // ========================= Лоадинг моделей =========================
-const dracoLoader = new DRACOLoader(loadingManager);
+const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
-const GLTFloader = new GLTFLoader(loadingManager);
+const GLTFloader = new GLTFLoader();
 GLTFloader.setDRACOLoader(dracoLoader);
 
 function loadModel(path, name, position = null, rotation = null, scale = null) {
@@ -618,250 +466,136 @@ function loadModel(path, name, position = null, rotation = null, scale = null) {
 }
 
 async function loadMultipleModels() {
-    try {
-        const inna1 = await loadTexture('../images/textures/inna1.png');
-        const screenMenu = await loadTexture('../images/textures/ScreenMenu.png');
+    const [building, frame, inna1, screenMenu] = await Promise.all([
+        loadModel('./3DM/DoricBuilding.glb', 'DoricBuilding'),
+        loadModel('./3DM/PhotoFrameEmpty.glb', 'PhotoFrame1', { x: 0.005, y: 6.9, z: -0.25 }, { x: 0, y: 0, z: 0 }),
+        loadTexture('./images/textures/inna1.png'),
+        loadTexture('./images/textures/ScreenMenu.png'),
+    ]);
+    Building = building;
+    PhotoFrame1 = frame;
 
-        [Building, PhotoFrame1] = await Promise.all([
-            loadModel('../3DM/DoricBuilding.glb', 'DoricBuilding'),
-            loadModel('../3DM/PhotoFrameEmpty.glb', 'PhotoFrame1', { x: 0.005, y: 6.9, z: -0.25 }, { x: 0, y: 0, z: 0 }),
-        ]);
-        
-        PhotoFrame1.position.set( 9, 9, 9 );
-        PhotoFrameScreen1 = PhotoFrame1.clone();
-        PhotoFrameScreen1.name = 'ScreenFrame';
-        PhotoFrameScreen1.scale.set( 9, 8, 1 );
-        
-        if (isMobile == true) {
-            PhotoFrameScreen1.position.set( 0.005, 6.6, -1 );
-        }
-        else {
-            PhotoFrameScreen1.position.set( 0.005, 6.4, -1.4 );
-        }
-        PhotoFrameScreen1.rotation.set(0, 0, 0);
-        
-        scene.add(PhotoFrameScreen1);
-        
-        applyTextureToPhotoFrame(PhotoFrame1, inna1);
-        applyTextureToPhotoFrame(PhotoFrameScreen1, screenMenu);
+    PhotoFrame1.position.set( 9, 9, 9 );
+    PhotoFrameScreen1 = PhotoFrame1.clone();
+    PhotoFrameScreen1.name = 'ScreenFrame';
+    PhotoFrameScreen1.scale.set( 9, 8, 1 );
 
-        setupButtons();
-
-        setTimeout(() => {
-            if (floatingAnimation) {
-                floatingAnimation.scanScene(scene);
-                floatingAnimation.start();
-            }
-        }, 1000);
-
-    } catch (error) {
-        console.error('Error loading models:', error);
+    if (isMobile == true) {
+        PhotoFrameScreen1.position.set( 0.005, 6.6, -1 );
     }
+    else {
+        PhotoFrameScreen1.position.set( 0.005, 6.4, -1.4 );
+    }
+    PhotoFrameScreen1.rotation.set(0, 0, 0);
+
+    scene.add(PhotoFrameScreen1);
+
+    applyTextureToPhotoFrame(PhotoFrame1, inna1);
+    applyTextureToPhotoFrame(PhotoFrameScreen1, screenMenu);
+
     PhotoFrameScreen1.add(HitBoxTutoring, HitBoxTheatre, HitBoxBio, HitBoxFilmography, HitBoxCertificates);
+    setupButtons();
+
+    setTimeout(() => {
+        if (floatingAnimation) {
+            floatingAnimation.scanScene(scene);
+            floatingAnimation.start();
+        }
+    }, 1000);
 }
 
 // ========================= Объявление кнопочек =========================
-function returnToMenu() {
-    cameraController.toDefaultView();
-    HTMLRemove();
+const sectionViews = new Map([
+    ['bio', [HitBoxBio, 30, 30, 30, 0]],
+    ['filmography', [HitBoxFilmography, -30, 30, 30, 0]],
+    ['certificates', [HitBoxCertificates, -30, 20, 30, 0]],
+    ['theatre', [HitBoxTheatre, 0, 7, 20, 6.9]],
+    ['tutoring', [HitBoxTutoring, 30, 20, 30, 0]],
+]);
+
+function updateCameraView() {
+    const view = sectionViews.get(location.hash.slice(1));
+    if (view) {
+        const [, x, y, z, lookAtY] = view;
+        cameraController.moveTo(x, y, z, 0, lookAtY, 0);
+    } else {
+        cameraController.toDefaultView();
+    }
 }
 
 function setupButtons() {
-    buttonManager.addButton(Building, () => {
-        console.log('Building selected!');
-        returnToMenu();
-    });
-
-    buttonManager.addButton(PhotoFrame1, () => {
-        console.log('Photo frame is clicked!');
-        cameraController.toScreenView();
-        HTMLRemove();
-    });
-
-    buttonManager.addButton(PhotoFrameScreen1, () => {
-        console.log('Screen is clicked!');
-        cameraController.toDefaultView();
-        HTMLRemove();
-    });
-
-    buttonManager.addButton(HitBoxBio, () => {
-        cameraController.moveTo( 30, 30, 30, 0, 0, 0, 3800);
-        console.log('Bio is clicked!');
-        HTMLRemove();
-        HTMLAppear('bio');
-    });
-
-    buttonManager.addButton(HitBoxFilmography, () => {
-        cameraController.moveTo( -30, 30, 30, 0, 0, 0, 3800);
-        console.log('Filmography is clicked!');
-        HTMLRemove();
-        HTMLAppear('filmography');
-    });
-
-    buttonManager.addButton(HitBoxCertificates, () => {
-        cameraController.moveTo( -30, 20, 30, 0, 0, 0, 3800);
-        console.log('Certificates is clicked!');
-        HTMLRemove();
-        HTMLAppear('certificates');
-    });
-
-    buttonManager.addButton(HitBoxTheatre, () => {
-        cameraController.moveTo( 0, 7, 20, 0, 6.9, 0, 3800);
-        console.log('Certificates Theatre is clicked!');
-        HTMLRemove();
-        HTMLAppear('theatre');
-    });
-
-    buttonManager.addButton(HitBoxTutoring, () => {
-        cameraController.moveTo( 30, 20, 30, 0, 0, 0, 3800);
-        console.log('Tutoring is clicked!');
-        HTMLRemove();
-        HTMLAppear('tutoring');
-    });
-
-
-    console.log('Buttons live');
-}
-
-function HTMLRemove() {
-    //Bio, Film, Cert
-    const bioMain = document.getElementById('bio');
-    const filmographyMain = document.getElementById('filmography');
-    const certificatesMain = document.getElementById('certificates');
-    const theatreMain = document.getElementById('theatre');
-    const tutoringMain = document.getElementById('tutoring');
-
-    if (bioMain) {
-        bioMain.style.opacity = '0';
-        bioMain.style.visibility = 'hidden';
+    buttonManager.addButton(Building, () => cameraController.toDefaultView());
+    buttonManager.addButton(PhotoFrame1, () => cameraController.toScreenView());
+    buttonManager.addButton(PhotoFrameScreen1, () => cameraController.toDefaultView());
+    for (const [section, [hitBox]] of sectionViews) {
+        buttonManager.addButton(hitBox, () => { location.hash = section; });
     }
-    
-    if (filmographyMain) {
-        filmographyMain.style.opacity = '0';
-        filmographyMain.style.visibility = 'hidden';
-    }
-
-    if (certificatesMain) {
-        certificatesMain.style.opacity = '0';
-        certificatesMain.style.visibility = 'hidden';
-    }   
-
-    if (tutoringMain) {
-        tutoringMain.style.opacity = '0';
-        tutoringMain.style.visibility = 'hidden';
-    }
-
-    if (theatreMain) {
-        theatreMain.style.opacity = '0';
-        theatreMain.style.visibility = 'hidden';
-    }
-}
-
-function HTMLAppear( id ) {
-    const element = document.getElementById(id);
-    if (element) {
-        element.style.visibility = 'visible';
-        element.style.opacity = 1;
-    }
-    if ( id == "bio" ) {
-        window.showInnaMalware();
-    }
-    window.scrollTo(0, 0);
 }
 
 function handleResize() {
     // Обновляем камеру
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    
+
     // Обновляем рендерер
     renderer.setSize(window.innerWidth, window.innerHeight);
-    
+
     // Если нужно динамическое разрешение
     if (dynamicResolution) {
         dynamicResolution.applyResolutionScale();
     }
-    
-    console.log('Resize working:', window.innerWidth, 'x', window.innerHeight);
+
 }
 
 window.addEventListener('resize', handleResize);
-window.addEventListener('load', handleResize);
-document.addEventListener('DOMContentLoaded', handleResize);
-// Also fix a potential edge case where devtools device mode is toggled
-setTimeout(handleResize, 100);
-setTimeout(handleResize, 500);
 
 handleResize();
 
-//Онимейшн
-let lastTime = performance.now();
-
-// Замените функцию animate:
-
 function animate() {
     const currentTime = performance.now();
-    const delta = currentTime - lastTime;
 
     dynamicResolution.update();
-    
+
     if (floatingAnimation && floatingAnimation.enabled) {
         floatingAnimation.update(currentTime);
     }
-    
+
     cameraController.update();
     renderer.render(scene, camera);
-    
-    lastTime = currentTime;
+
 }
 
-//Инициализайшен
-let starMatterial; 
-let skyBoxOrNot = Math.random();
-let whiteSpaceOrNot= Math.random();
-if (skyBoxOrNot > 0.1) {
-    if (whiteSpaceOrNot < 0.8 ) {
-        if (isMobile) {
-            createMobileOptimizedSkybox();
-            starMatterial = new THREE.MeshStandardMaterial({
-                color: 0xffffff,
-                roughness: 0,
-                emissive: 0xffffff,
-                emissiveIntensity: 12
-            });
-        } else {
-            createProceduralSkybox();
-            starMatterial = new THREE.MeshStandardMaterial({
-                color: 0xffffff,
-                roughness: 0,
-                emissive: 0xffffff,
-                emissiveIntensity: 12
-            }); 
-        }
-    } else {
-        scene.background = new THREE.Color(0xffffff);
-        starMatterial = new THREE.MeshStandardMaterial({
-            color: 0x000000,
-            roughness: 0,
-            emissive: 0x000000,
-            emissiveIntensity: 12
-        });
-    }
+const useSkybox = Math.random() > 0.1;
+const useWhiteBackground = useSkybox && Math.random() >= 0.8;
+if (useWhiteBackground) {
+    scene.background = new THREE.Color(0xffffff);
+} else if (useSkybox) {
+    if (isMobile) createMobileOptimizedSkybox();
+    else createProceduralSkybox();
 }
-loadMultipleModels();
+const starColor = useWhiteBackground ? 0x000000 : 0xffffff;
+const starMaterial = new THREE.MeshStandardMaterial({
+    color: starColor,
+    emissive: starColor,
+    emissiveIntensity: 12,
+    roughness: 0,
+});
+
 //Звездашки :3
-const starGeometry = new THREE.SphereGeometry(0.1, 24, 24);
-
-//Звездашки макер :33
-function starMaker() {
-    const star = new THREE.Mesh(starGeometry, starMatterial);
-    star.name = 'star_' + Math.random();
-    const [x, y, z] = Array(3).fill().map(() => THREE.MathUtils.randFloatSpread(100));
-    star.position.set(x, y, z);
-    scene.add(star);
+const starGeometry = new THREE.SphereGeometry(0.1, 12, 8);
+const stars = new THREE.InstancedMesh(starGeometry, starMaterial, isMobile ? 100 : 500);
+stars.name = 'stars';
+const starTransform = new THREE.Matrix4();
+for (let i = 0; i < stars.count; i++) {
+    starTransform.makeTranslation(
+        THREE.MathUtils.randFloatSpread(100),
+        THREE.MathUtils.randFloatSpread(100),
+        THREE.MathUtils.randFloatSpread(100)
+    );
+    stars.setMatrixAt(i, starTransform);
 }
-
-Array(isMobile ? 100 : 500).fill().forEach(starMaker);
+stars.instanceMatrix.needsUpdate = true;
+scene.add(stars);
 
 //Онимейшн луууп
 renderer.setAnimationLoop(animate);
@@ -872,7 +606,10 @@ window.optimizationSystems = {
 
 window.FloatingAnimation = floatingAnimation;
 
-document.addEventListener('return-to-menu', returnToMenu);
-window.addEventListener('click', (event) => buttonManager.onClick(event), false);
+window.addEventListener('hashchange', updateCameraView);
+renderer.domElement.addEventListener('click', event => buttonManager.onClick(event));
+updateCameraView();
 
-//
+export const sceneReady = loadMultipleModels().then(() => {
+    renderer.render(scene, camera);
+});

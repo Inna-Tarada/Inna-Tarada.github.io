@@ -1,22 +1,4 @@
-﻿/* ==========================================================================
-   Certificate gallery controller.
-   The file keeps its original name for compatibility with main_s_v2.js, but
-   the old drag-to-spin carousel has intentionally been replaced by a calmer,
-   accessible wall + lightbox interaction.
-   ========================================================================== */
-
-(() => {
-    const returnToMenuButtons = document.querySelectorAll('[data-return-to-menu]');
-
-    // Notify main_s_v2.js explicitly; camera and page visibility stay centralized there.
-    returnToMenuButtons.forEach((button) => {
-        button.addEventListener('click', (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            document.dispatchEvent(new CustomEvent('return-to-menu'));
-        });
-    });
-
+export function setupGallery() {
     const gallery = document.querySelector('[data-certificate-gallery]');
 
     if (!gallery) {
@@ -35,7 +17,6 @@
         next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>'
     };
 
-    // The lightbox is generated once, so the HTML page remains easy to edit.
     const lightbox = document.createElement('div');
     lightbox.className = 'certificate-lightbox';
     lightbox.setAttribute('role', 'dialog');
@@ -111,7 +92,6 @@
     previousButton.addEventListener('click', () => render(currentIndex - 1));
     nextButton.addEventListener('click', () => render(currentIndex + 1));
 
-    // Clicking the dimmed area closes the viewer; clicks on the image do not.
     lightbox.addEventListener('click', (event) => {
         if (event.target === lightbox || event.target === lightbox.querySelector('[data-lightbox-stage]')) {
             close();
@@ -135,7 +115,6 @@
         }
     });
 
-    // Keep keyboard focus inside the dialog while it is open.
     lightbox.addEventListener('keydown', (event) => {
         if (event.key !== 'Tab') {
             return;
@@ -153,4 +132,4 @@
             first.focus();
         }
     });
-})();
+}

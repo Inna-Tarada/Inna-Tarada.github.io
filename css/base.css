@@ -1,9 +1,3 @@
-﻿/* ==========================================================================
-   Base layer: theme tokens, page grid and shared content components.
-   Three.js controls visibility and opacity on each <main>; those properties
-   intentionally remain compatible with scripts/main_s_v2.js.
-   ========================================================================== */
-
 :root {
     --space-1: 0.4rem;
     --space-2: 0.75rem;
@@ -50,10 +44,6 @@ body {
     color: var(--ink);
 }
 
-body.lightbox-open {
-    overflow: hidden;
-}
-
 ::selection {
     color: #03101a;
     background: var(--accent-bright);
@@ -66,39 +56,39 @@ body.lightbox-open {
     height: 100%;
 }
 
+.film-source {
+    margin-top: var(--space-4);
+    font-size: 0.9rem;
+}
+
 /* Keep every page inside the same symmetric 22-column content frame. */
-main {
-    visibility: hidden;
-    position: absolute;
+.page {
+    position: relative;
     z-index: 99;
     width: 100%;
     min-height: 100vh;
     margin: 0 auto;
     padding: clamp(5rem, 10vw, 8rem) var(--page-gutter);
-    display: grid;
+    display: none;
     grid-template-columns: repeat(22, minmax(0, 1fr));
     align-content: start;
     gap: 0 clamp(0.5rem, 1vw, 1rem);
     color: var(--ink);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-main[style*="visibility: visible"],
-main[style*="opacity: 1"] {
-    pointer-events: auto;
+.page:target {
+    display: grid;
 }
 
-/* Shared title plaque: the menu control and title share one stable row. */
-main > header {
+/* Shared section heading. */
+.page > header {
     position: relative;
     grid-column: 2 / 22;
     width: 100%;
     max-width: 1500px;
     justify-self: center;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: clamp(1rem, 2.5vw, 2.5rem);
     margin: 0 0 var(--space-4);
@@ -114,7 +104,7 @@ main > header {
     -webkit-backdrop-filter: blur(16px) saturate(120%);
 }
 
-main > header::before {
+.page > header::before {
     content: "";
     position: absolute;
     inset: 0 auto 0 0;
@@ -123,8 +113,8 @@ main > header::before {
     box-shadow: 0 0 24px rgba(100, 181, 246, 0.55);
 }
 
-.header_text {
-    grid-column: 2;
+.page h1 {
+    grid-column: 1;
     color: var(--ink);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 3.25rem;
@@ -136,19 +126,8 @@ main > header::before {
     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
 }
 
-.header_kicker,
-.section-eyebrow {
-    margin: 0 0 0.55rem;
-    color: var(--accent-bright);
-    font-size: 0.7rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0;
-    text-transform: uppercase;
-}
-
 /* Shared glass panel. Hover is quiet: the content should not fight the scene. */
-main > section {
+.page > section {
     grid-column: 2 / 22;
     width: 100%;
     max-width: 1500px;
@@ -170,17 +149,17 @@ main > section {
     transition: border-color 250ms ease, background-color 250ms ease, box-shadow 250ms ease;
 }
 
-main > section:hover {
+.page > section:hover {
     border-color: rgba(214, 231, 248, 0.21);
     background-color: var(--surface-hover);
     box-shadow: 0 28px 80px rgba(0, 0, 0, 0.54);
 }
 
-main > section p + p {
+.page > section p + p {
     margin-top: var(--space-3);
 }
 
-main > section strong {
+.page > section strong {
     color: var(--ink);
     font-weight: 650;
 }
@@ -206,49 +185,66 @@ h3 {
     font-size: 1.45rem;
 }
 
-main ul {
+.page ul {
     color: var(--ink-muted);
 }
 
-main li::marker {
+.page li::marker {
     color: var(--accent);
 }
 
-main a {
+.page a {
     color: var(--accent-bright);
     text-decoration-color: rgba(155, 211, 255, 0.36);
     text-underline-offset: 0.2em;
     transition: color 180ms ease, text-decoration-color 180ms ease;
 }
 
-main a:hover {
+.page a:hover {
     color: #d5edff;
     text-decoration-color: currentColor;
 }
 
 .back-to-menu {
-    grid-column: 1;
-    grid-row: 1;
-    order: -1;
-    justify-self: start;
+    position: fixed;
+    top: max(0.65rem, env(safe-area-inset-top));
+    left: max(var(--page-gutter), env(safe-area-inset-left));
+    z-index: 3;
+    text-decoration: none;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.9rem;
+    padding: 0.65rem 1rem 0.65rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface-strong);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease;
+
 }
 
-@media (max-width: 600px) {
-    main > header {
-        grid-template-columns: 1fr;
-        align-items: start;
-        gap: 0.8rem;
-    }
 
-    .back-to-menu,
-    .header_text {
-        grid-column: 1;
-        grid-row: auto;
-    }
+.back-to-menu:hover {
+    border-color: var(--accent-bright);
+    background: #152638;
+    color: var(--accent-bright);
+}
 
-    .back-to-menu {
-        justify-self: start;
-    }
+.back-to-menu svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
 }
 
 button:focus-visible,
@@ -302,25 +298,21 @@ a:focus-visible {
     max-width: none;
     position: relative;
     display: grid;
-    grid-template-columns: repeat(2, minmax(2fr, 4fr));
-    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    contain: size;
     gap: 0.8rem;
 }
 
 #filmographyPhotos img {
     width: 100%;
     height: 100%;
-    min-height: 13rem;
+    min-height: 0;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     object-fit: cover;
     filter: saturate(0.82) contrast(1.04);
     transition: filter 250ms ease, transform 250ms ease;
-}
-
-#filmographyPhotos img:first-child {
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 9;
 }
 
 #filmographyPhotos img:hover {
@@ -350,14 +342,14 @@ a:focus-visible {
 }
 
 @media (max-width: 900px) {
-    main {
+    .page {
         padding: 5rem var(--page-gutter);
         grid-template-columns: minmax(0, 1fr);
         gap: 0;
     }
 
-    main > header,
-    main > section,
+    .page > header,
+    .page > section,
     #filmographyPhotos {
         grid-column: 1;
         width: 100%;
@@ -375,7 +367,7 @@ a:focus-visible {
         order: 2;
     }
 
-    main > header {
+    .page > header {
         margin-bottom: 1rem;
     }
 
@@ -383,14 +375,14 @@ a:focus-visible {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    #filmographyPhotos img:first-child {
-        grid-column: auto;
-        aspect-ratio: auto;
+    #filmographyPhotos {
+        contain: none;
+        grid-template-rows: auto;
     }
 
     #filmographyPhotos img {
-        min-height: 0;
-        aspect-ratio: 3 / 4;
+        height: auto;
+        aspect-ratio: 16 / 10;
     }
 }
 
@@ -399,12 +391,12 @@ a:focus-visible {
         --page-gutter: 0.75rem;
     }
 
-    main {
+    .page {
         padding-top: 4.25rem;
         padding-bottom: 4rem;
     }
 
-    main > header {
+    .page > header {
         grid-template-columns: 1fr;
         align-items: start;
         gap: 0.8rem;
@@ -412,11 +404,11 @@ a:focus-visible {
         border-radius: 0.85rem;
     }
 
-    .header_text {
+    .page h1 {
         font-size: 2.1rem;
     }
 
-    main > section {
+    .page > section {
         padding: 1.1rem;
         border-radius: 1.1rem;
         font-size: 0.98rem;
@@ -460,3 +452,65 @@ a:focus-visible {
         animation-iteration-count: 1 !important;
     }
 }
+
+.xp-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: rgba(5, 9, 18, 0.72);
+}
+
+.xp-window {
+    width: min(18rem, 90vw);
+    overflow: hidden;
+    border: 3px solid #1854d3;
+    border-radius: 8px 8px 3px 3px;
+    background: #ece9d8;
+    box-shadow: inset 0 0 0 1px #fff, 4px 6px 16px #0008;
+    color: #141414;
+    font: 13px/1.5 Tahoma, "Segoe UI", sans-serif;
+    color-scheme: light;
+}
+
+.xp-title {
+    padding: 3px 9px 5px;
+    background: linear-gradient(#4191ff, #1261df 18%, #0750cc 82%, #003da6);
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px #173976;
+}
+
+.xp-body { padding: 18px; }
+
+.xp-progress {
+    margin-top: 12px;
+    overflow: hidden;
+    height: 15px;
+    padding: 2px;
+    border: 1px solid #808070;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: inset 1px 1px 2px #aaa;
+}
+
+.xp-progress i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: repeating-linear-gradient(90deg, transparent 0 2px, #82cb45 2px 9px, #55aa31 9px 10px);
+    clip-path: inset(0 70% 0 0);
+    animation: xp-progress 1.65s ease-in-out infinite alternate;
+}
+
+@keyframes xp-progress {
+    to { clip-path: inset(0 0 0 70%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xp-progress i { animation: none; }
+}
+
+body:has(.page:target) .xp-fallback { display: none; }
+.xp-fallback nav { display: grid; gap: 5px; }

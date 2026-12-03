@@ -1,12 +1,4 @@
-﻿/* ==========================================================================
-   Biography: structured editorial rows with a predictable responsive flow.
-   ========================================================================== */
-
-#bioSection {
-    grid-column: 2 / 22;
-    max-width: 1500px;
-}
-
+﻿
 .bio-row {
     display: grid;
     grid-template-columns: minmax(13rem, 0.8fr) minmax(0, 1.2fr);
@@ -58,10 +50,6 @@
     min-width: 0;
 }
 
-.bio-copy p + p {
-    margin-top: var(--space-3);
-}
-
 #bioSection ul {
     min-width: 0;
     margin: 0;
@@ -81,11 +69,6 @@
 }
 
 @media (max-width: 900px) {
-    #bioSection {
-        grid-column: 1;
-        max-width: none;
-    }
-
     .bio-row,
     .bio-row--repertoire {
         grid-template-columns: minmax(0, 1fr);
@@ -98,9 +81,6 @@
         margin: 0 auto;
     }
 
-    #Portrait {
-        aspect-ratio: 4 / 5;
-    }
 }
 
 @media (max-width: 600px) {
