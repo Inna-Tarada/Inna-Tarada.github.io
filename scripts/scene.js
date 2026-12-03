@@ -54,7 +54,7 @@ class DynamicResolution {
     }
 
     applyResolutionScale() {
-        const pixelRatio = Math.min(window.devicePixelRatio, isMobile ? 1 : 2) * this.currentScale;
+        const pixelRatio = Math.min(window.devicePixelRatio, 2) * this.currentScale;
         this.renderer.setPixelRatio(pixelRatio);
     }
 
